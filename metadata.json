@@ -1,0 +1,6 @@
+{
+  "name": "Sovac Ricambi Auto — Brembate (BG)",
+  "description": "Autoricambi primo impianto e aftermarket a Brembate (BG), Milano e Monza. Foto del libretto su WhatsApp, ritiro in giornata, 3 consegne al giorno per officine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
