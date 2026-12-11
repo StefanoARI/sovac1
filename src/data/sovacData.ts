@@ -32,10 +32,10 @@ export const SOVAC_IMAGES = {
   deliveryVan: '/src/assets/images/delivery_van_exterior_1796985424978.jpg',
   brakesTiming: '/src/assets/images/products_brakes_timing_1796985425893.jpg',
   batteryOilLed: '/src/assets/images/products_battery_oil_led_1796985427358.jpg',
-  accessoriesDisplay: '/src/assets/images/sovac_accessories_display_1796986110679.jpg',
+  accessoriesDisplay: '/src/assets/images/sovac_accessories_rack_1796987275211.jpg',
   clutchSuspension: '/src/assets/images/sovac_clutch_suspension_1796986110876.jpg',
   ducatoCommercial: '/src/assets/images/sovac_ducato_commercial_1796986113011.jpg',
-  parkingEntrance: '/src/assets/images/sovac_parking_entrance_1796986111730.jpg',
+  parkingEntrance: '/src/assets/images/sovac_parking_brembate_1796987274879.jpg',
   additivesClimate: '/src/assets/images/sovac_additives_climate_1796986111988.jpg',
   wiperBulbsCounter: '/src/assets/images/sovac_wiper_bulbs_counter_1796986114638.jpg',
 };
@@ -46,75 +46,72 @@ export interface GalleryPhotoItem {
   tag: string;
   title: string;
   caption: string;
-  spanWide?: boolean;
 }
 
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
     src: SOVAC_IMAGES.parkingEntrance,
-    alt: 'Ingresso del nuovo capannone Sovac a Brembate con parcheggio privato da circa 10 posti',
-    tag: 'Sede Brembate · Parcheggio privato',
-    title: 'Parcheggi davanti alla porta e carichi subito',
+    alt: 'Ingresso del nuovo capannone Sovac a Brembate con parcheggio privato fronte porta',
+    tag: 'Sede Brembate · Parcheggio',
+    title: 'Parcheggio privato davanti alla porta',
     caption:
-      'Circa 10 posti auto riservati proprio di fronte all’ingresso per ritirare batterie, taniche d’olio o ricambi senza perdere tempo.',
-    spanWide: true,
+      'Circa 10 posti auto riservati davanti all’ingresso per caricare subito batterie, oli e ricambi.',
   },
   {
     src: SOVAC_IMAGES.counterBack,
     alt: 'Operatore Sovac di spalle al banco accoglienza con due poltrone per i clienti',
-    tag: 'Accoglienza · Area riservata',
-    title: 'Consulenza al banco e zona attesa con poltrone',
+    tag: 'Accoglienza · Banco',
+    title: 'Consulenza al banco e zona attesa',
     caption:
-      'Un ambiente ordinato e accogliente dove verifichiamo insieme i codici sul libretto in pochi istanti.',
+      'Ambiente ordinato con due poltrone per verificare insieme i codici sul libretto senza fretta.',
   },
   {
     src: SOVAC_IMAGES.pickingBack,
     alt: 'Magazziniere Sovac di spalle mentre preleva un kit distribuzione dagli scaffali su due piani',
-    tag: 'Magazzino su 2 piani',
-    title: 'Scorte pronte a terra su due livelli',
+    tag: 'Magazzino · 2 Piani',
+    title: 'Scorte pronte su due livelli',
     caption:
-      'Migliaia di filtri, kit distribuzione e lubrificanti già pronti per il ritiro immediato in giornata.',
+      'Migliaia di filtri, kit distribuzione e lubrificanti già pronti per il ritiro in giornata.',
   },
   {
     src: SOVAC_IMAGES.wiperBulbsCounter,
     alt: 'Tecnico Sovac di spalle mentre consegna spazzole tergicristallo e lampade LED al banco',
-    tag: 'Ritiro veloce · Spazzole e fari',
-    title: 'Spazzole, lampade LED e piccoli ricambi al volo',
+    tag: 'Ritiro Veloce · Fari e Spazzole',
+    title: 'Spazzole, LED e piccoli ricambi',
     caption:
-      'Quando piove o si brucia una lampada passi al banco e riparti con il ricambio esatto.',
+      'Quando piove o si brucia una lampada passi al banco e riparti subito col pezzo esatto.',
   },
   {
     src: SOVAC_IMAGES.ducatoCommercial,
     alt: 'Furgone commerciale bianco senza loghi accanto agli scaffali di ricambi per veicoli da lavoro',
-    tag: 'Veicoli commerciali · Ducato & Furgoni',
-    title: 'Ricambi per furgoni e consegne alle officine',
+    tag: 'Commerciali · Consegne',
+    title: 'Furgoni e consegne in officina',
     caption:
-      'Copertura dedicata per Fiat Ducato e commerciali leggeri, più il nostro furgone per 3 consegne al giorno.',
-    spanWide: true,
+      'Ricambi per Fiat Ducato e commerciali leggeri, più 3 giri di consegna al giorno in officina.',
   },
   {
     src: SOVAC_IMAGES.clutchSuspension,
     alt: 'Kit frizione completo e braccio sospensione primo impianto su fondo scuro',
-    tag: 'Meccanica · LuK, Sachs, Valeo, Febi',
-    title: 'Frizioni, volani e organi di sospensione',
+    tag: 'Meccanica · Primo Impianto',
+    title: 'Frizioni, volani e sospensioni',
     caption:
       'Componenti strutturali e di trasmissione degli stessi produttori delle case automobilistiche.',
   },
   {
     src: SOVAC_IMAGES.additivesClimate,
     alt: 'Additivi professionali carburante e DPF, bombole refrigerante clima e filtri abitacolo',
-    tag: 'Clima & Additivi · Warm Up & Refrigerant Italia',
-    title: 'Catalogo completo additivi e climatizzazione',
+    tag: 'Clima & Additivi · Gamma Completa',
+    title: 'Additivi Warm Up e ricambi clima',
     caption:
-      'Gamma completa Warm Up per pulizia DPF/iniettori e linea completa Refrigerant Italia per il clima.',
+      'Linea completa Warm Up per DPF e iniettori e catalogo completo Refrigerant Italia per il clima.',
   },
   {
     src: SOVAC_IMAGES.accessoriesDisplay,
     alt: 'Espositore accessori auto con coprivolanti, pomelli cambio, profumi e teli copriauto',
-    tag: 'Accessori auto · Abitacolo e cura',
-    title: 'Coprivolanti, pomelli, profumi e teli copriauto',
+    tag: 'Accessori Auto · Abitacolo',
+    title: 'Coprivolanti, pomelli e teli auto',
     caption:
-      'Canale dedicato agli accessori per proteggere e personalizzare gli interni e la carrozzeria.',
+      'Espositore dedicato ad accessori per interni, coprivolanti, profumazioni e teli protettivi.',
   },
 ];
 
