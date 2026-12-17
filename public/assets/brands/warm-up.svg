@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none">
+  <path d="M18 46C18 33 27 25 32 14C36 22 41 26 41 35C41 42 35 48 28 48C22 48 18 46 18 46Z" fill="#EA580C"/>
+  <path d="M25 46C25 39 30 34 32 28C35 33 37 36 37 40C37 44 33 47 29 47C27 47 25 46 25 46Z" fill="#FBBF24"/>
+  <text x="52" y="38" fill="#0F172A" font-family="Outfit, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.03em">WARM</text>
+  <text x="131" y="38" fill="#EA580C" font-family="Outfit, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.03em">UP</text>
+  <text x="53" y="51" fill="#64748B" font-family="DM Sans, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.18em">ADDITIVES · XT2</text>
+</svg>

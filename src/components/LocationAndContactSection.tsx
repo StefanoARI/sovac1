@@ -52,7 +52,7 @@ const SERVICE_ZONES: ZoneConfig[] = [
     id: 'monza',
     label: 'Monza e Brianza',
     query: 'Monza, Italia',
-    role: 'Copertura officine e ritiro rapido',
+    role: 'Copertura officine, flotte e ritiro rapido',
     zoom: 12,
   },
   {
@@ -78,10 +78,9 @@ interface ResolvedZone {
   zoom: number;
 }
 
-// Initial neutral center for Lombardy / Brembate viewport before Places API resolution
 const INITIAL_VIEWPORT_CENTER: LatLngPoint = {
-  lat: 45.6038,
-  lng: 9.5553,
+  lat: 45.613532,
+  lng: 9.548415,
 };
 
 function InnerSovacMap({
@@ -144,7 +143,6 @@ function InnerSovacMap({
         }
         fetchedRef.current = true;
       } catch {
-        // Latch on failure to prevent repeated retries against quota
         fetchedRef.current = true;
       } finally {
         inFlightRef.current = false;
@@ -193,12 +191,10 @@ function InnerSovacMap({
             </p>
             <p className="mt-0.5 text-xs text-slate-600">{brembateZone.formattedAddress}</p>
             <p className="mt-1.5 text-[11px] font-medium text-[#0066B3]">
-              Lun–Ven 08:30–12:30 / 14:30–18:30 · Sab 08:30–12:00
+              Lun–Ven 08:30–12:00 / 14:00–18:30 · Sab 08:30–12:00
             </p>
             <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                brembateZone.formattedAddress
-              )}`}
+              href={SOVAC_CONTACT.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
@@ -230,7 +226,7 @@ function InnerSovacMap({
 
 export function LocationAndContactSection() {
   const [activeZone, setActiveZone] = useState<ZoneId>('brembate');
-  const [formRole, setFormRole] = useState<'Privato' | 'Officina'>('Privato');
+  const [formRole, setFormRole] = useState<'Privato' | 'Professionista'>('Privato');
   const [senderName, setSenderName] = useState('');
   const [contactInput, setContactInput] = useState('');
   const [vehicleOrVat, setVehicleOrVat] = useState('');
@@ -243,7 +239,7 @@ export function LocationAndContactSection() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!senderName.trim() || !contactInput.trim() || !message.trim()) {
-      setErrorMsg('Compila Nome/Officina, Telefono o Email e la richiesta.');
+      setErrorMsg('Compila Nome/Azienda, Telefono o Email e la richiesta.');
       return;
     }
     setErrorMsg(null);
@@ -258,16 +254,12 @@ export function LocationAndContactSection() {
     }`
   )}`;
 
-  const mapsDirectionsUrl =
-    'https://www.google.com/maps/search/?api=1&query=Brembate+BG+Italia';
-
   return (
     <section
       id="contatti-mappa"
-      className="border-y border-slate-200 bg-gradient-to-b from-[#061428] to-[#0a1d37] py-20 text-white sm:py-24"
+      className="border-y border-slate-200 bg-gradient-to-b from-[#061428] to-[#0a1d37] py-16 text-white sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
         <ScrollReveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-sky-400">
@@ -278,25 +270,22 @@ export function LocationAndContactSection() {
             </h2>
           </div>
           <a
-            href={mapsDirectionsUrl}
+            href={SOVAC_CONTACT.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 self-start rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-white/20"
           >
-            <Navigation className="h-4 w-4 text-sky-300" />
-            Apri Navigatore per Brembate
-            <ExternalLink className="h-3.5 w-3.5 text-slate-300" />
+            <Navigation className="h-4 w-4 text-sky-300" aria-hidden="true" />
+            Apri Navigatore Google Maps
+            <ExternalLink className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
           </a>
         </ScrollReveal>
 
-        {/* 12-Column Prominent Split: Interactive Google Map (7) + Direct Contact Form (5) */}
         <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12">
-          {/* LEFT: Prominent Interactive Google Map */}
           <ScrollReveal
             direction="left"
             className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#081b35] shadow-2xl lg:col-span-7"
           >
-            {/* Zone Switcher Strip */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-5">
               <div className="flex flex-wrap items-center gap-1.5">
                 {SERVICE_ZONES.map((z) => {
@@ -322,7 +311,6 @@ export function LocationAndContactSection() {
               </span>
             </div>
 
-            {/* Map Viewport (Explicit height per CF2) */}
             <div className="relative h-[380px] w-full sm:h-[440px] lg:h-[480px]">
               {apiKey ? (
                 <APIProvider apiKey={apiKey} language="it" region="IT">
@@ -339,30 +327,30 @@ export function LocationAndContactSection() {
                 </APIProvider>
               ) : (
                 <div className="flex h-full flex-col items-center justify-center bg-[#061428] p-6 text-center">
-                  <MapPin className="h-9 w-9 text-sky-400" />
+                  <MapPin className="h-9 w-9 text-sky-400" aria-hidden="true" />
                   <p className="mt-3 font-display text-lg font-bold text-white">
-                    Sovac S.r.l. — Brembate (BG)
+                    Sovac S.r.l. — Area Brembate (BG)
                   </p>
                   <p className="mt-1 max-w-sm text-xs text-slate-300">
                     Area servita: Brembate, Bergamo, Milano e Monza · Parcheggio privato fronte
                     ingresso (~10 posti).
                   </p>
                   <a
-                    href={mapsDirectionsUrl}
+                    href={SOVAC_CONTACT.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0066B3] px-4 py-2 text-xs font-semibold text-white"
+                    className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0066B3] px-4 py-2 text-xs font-semibold text-white hover:bg-[#005294]"
                   >
                     Apri su Google Maps
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               )}
             </div>
 
-            {/* Hours & Direct Access Bar below Map */}
             <div className="grid gap-4 border-t border-white/10 bg-[#061428]/70 px-5 py-4 sm:grid-cols-3">
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-white">Nuovo Capannone Brembate</p>
                   <p className="mt-0.5 text-[11px] text-slate-300">
@@ -371,30 +359,29 @@ export function LocationAndContactSection() {
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-white">Lun–Ven &amp; Sabato Mattina</p>
                   <p className="font-mono-code mt-0.5 text-[11px] text-slate-300 tabular-nums">
-                    08:30–12:30 / 14:30–18:30 · Sab 08:30–12:00
+                    08:30–12:00 / 14:00–18:30 · Sab 08:30–12:00
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-white">Linea Diretta &amp; WhatsApp</p>
+                  <p className="text-xs font-semibold text-white">Chiama il Negozio</p>
                   <a
                     href={SOVAC_CONTACT.telHref}
                     className="font-mono-code mt-0.5 inline-block text-[11px] font-semibold text-sky-300 hover:underline tabular-nums"
                   >
-                    {SOVAC_CONTACT.whatsappDisplay}
+                    {SOVAC_CONTACT.phoneDisplay}
                   </a>
                 </div>
               </div>
             </div>
           </ScrollReveal>
 
-          {/* RIGHT: Prominent Unified Contact Form */}
           <ScrollReveal
             direction="right"
             delay={0.08}
@@ -403,7 +390,7 @@ export function LocationAndContactSection() {
             {submitted ? (
               <div className="my-auto py-8 text-center">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <CheckCircle2 className="h-7 w-7" />
+                  <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-bold text-[#061428]">
                   Messaggio pronto per il banco!
@@ -420,7 +407,7 @@ export function LocationAndContactSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-500"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     Invia subito su WhatsApp ({SOVAC_CONTACT.whatsappDisplay})
                   </a>
                   <a
@@ -431,7 +418,7 @@ export function LocationAndContactSection() {
                     )}`}
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                   >
-                    <Mail className="h-4 w-4 text-[#0066B3]" />
+                    <Mail className="h-4 w-4 text-[#0066B3]" aria-hidden="true" />
                     Invia via Email ({SOVAC_CONTACT.email})
                   </a>
                   <button
@@ -453,7 +440,14 @@ export function LocationAndContactSection() {
                     Contatto Rapido dal Banco
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
-                    Rispondiamo direttamente dal cellulare aziendale o via{' '}
+                    Chiamaci al{' '}
+                    <a
+                      href={SOVAC_CONTACT.telHref}
+                      className="font-mono-code font-semibold text-[#061428] hover:text-[#0066B3] hover:underline"
+                    >
+                      {SOVAC_CONTACT.phoneDisplay}
+                    </a>{' '}
+                    oppure scrivici via{' '}
                     <a
                       href={`mailto:${SOVAC_CONTACT.email}`}
                       className="font-medium text-[#0066B3] hover:underline"
@@ -463,9 +457,8 @@ export function LocationAndContactSection() {
                     .
                   </p>
 
-                  {/* Mode Switcher */}
                   <div className="mt-4 flex items-center gap-1 rounded-xl bg-slate-100 p-1">
-                    {(['Privato', 'Officina'] as const).map((role) => (
+                    {(['Privato', 'Professionista'] as const).map((role) => (
                       <button
                         key={role}
                         type="button"
@@ -476,7 +469,9 @@ export function LocationAndContactSection() {
                             : 'text-slate-600 hover:text-slate-900'
                         }`}
                       >
-                        {role === 'Privato' ? 'Privato / Info' : 'Officina (Sconto fino 50%)'}
+                        {role === 'Privato'
+                          ? 'Privato / Info'
+                          : 'Officina / Flotta / Noleggio'}
                       </button>
                     ))}
                   </div>
@@ -494,7 +489,9 @@ export function LocationAndContactSection() {
                 <div className="space-y-3.5">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700">
-                      {formRole === 'Officina' ? 'Nome Officina / Referente *' : 'Nome e Cognome *'}
+                      {formRole === 'Professionista'
+                        ? 'Ragione Sociale / Referente *'
+                        : 'Nome e Cognome *'}
                     </label>
                     <input
                       id="contact-name"
@@ -503,7 +500,9 @@ export function LocationAndContactSection() {
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
                       placeholder={
-                        formRole === 'Officina' ? 'Es. Officina Bianchi S.r.l.' : 'Es. Marco Verdi'
+                        formRole === 'Professionista'
+                          ? 'Es. Officina / Flotta Bianchi S.r.l.'
+                          : 'Es. Marco Verdi'
                       }
                       className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
                     />
@@ -525,8 +524,13 @@ export function LocationAndContactSection() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="contact-vehicle" className="block text-xs font-semibold text-slate-700">
-                        {formRole === 'Officina' ? 'Partita IVA / Comune' : 'Targa o Modello Auto'}
+                      <label
+                        htmlFor="contact-vehicle"
+                        className="block text-xs font-semibold text-slate-700"
+                      >
+                        {formRole === 'Professionista'
+                          ? 'Partita IVA / Comune'
+                          : 'Targa o Modello Auto'}
                       </label>
                       <input
                         id="contact-vehicle"
@@ -534,7 +538,9 @@ export function LocationAndContactSection() {
                         value={vehicleOrVat}
                         onChange={(e) => setVehicleOrVat(e.target.value)}
                         placeholder={
-                          formRole === 'Officina' ? 'Es. 01234567890 · Dalmine' : 'Es. Fiat Ducato / AB123CD'
+                          formRole === 'Professionista'
+                            ? 'Es. 01234567890 · Dalmine'
+                            : 'Es. Fiat Ducato / AB123CD'
                         }
                         className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
                       />
@@ -551,7 +557,7 @@ export function LocationAndContactSection() {
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Es. Disponibilità batteria Exide, kit distribuzione o richiesta listino officine..."
+                      placeholder="Es. Disponibilità batteria Exide, kit distribuzione o fornitura esterna per flotta aziendale..."
                       className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
                     />
                   </div>
@@ -562,7 +568,7 @@ export function LocationAndContactSection() {
                     type="submit"
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0066B3] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#005294]"
                   >
-                    <Send className="h-4 w-4" />
+                    <Send className="h-4 w-4" aria-hidden="true" />
                     Invia Richiesta al Banco
                   </button>
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
@@ -570,8 +576,8 @@ export function LocationAndContactSection() {
                       href={SOVAC_CONTACT.telHref}
                       className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-[#0066B3]"
                     >
-                      <Phone className="h-3.5 w-3.5" />
-                      Chiama {SOVAC_CONTACT.whatsappDisplay}
+                      <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                      Chiama {SOVAC_CONTACT.phoneDisplay}
                     </a>
                     <a
                       href={waDirectUrl}
@@ -579,8 +585,8 @@ export function LocationAndContactSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline"
                     >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      Scrivici su WhatsApp
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      WhatsApp {SOVAC_CONTACT.whatsappDisplay}
                     </a>
                   </div>
                 </div>

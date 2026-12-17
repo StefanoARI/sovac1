@@ -8,7 +8,7 @@ const QUICK_PARTS = [
   'Kit Tagliando Completo',
   'Dischi & Pastiglie Brembo',
   'Fari LED Osram / Alcor',
-  'Ricambio Fiat Ducato / Furgone',
+  'Ricambio Fiat Ducato / Flotta',
 ];
 
 interface WhatsAppLibrettoModalProps {
@@ -22,7 +22,7 @@ export function WhatsAppLibrettoModal({
   initialPart = '',
   onClose,
 }: WhatsAppLibrettoModalProps) {
-  const [customerType, setCustomerType] = useState<'Privato' | 'Officina'>('Privato');
+  const [customerType, setCustomerType] = useState<'Privato' | 'Professionista'>('Privato');
   const [plateOrModel, setPlateOrModel] = useState('');
   const [partNeeded, setPartNeeded] = useState(initialPart || 'Kit Distribuzione');
   const [fileName, setFileName] = useState<string | null>(null);
@@ -34,10 +34,19 @@ export function WhatsAppLibrettoModal({
     }
   }, [isOpen, initialPart]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   const formattedMessage = useMemo(() => {
     const typeLine =
-      customerType === 'Officina'
-        ? 'Salve Sovac, siamo un’OFFICINA e vorremmo verificare disponibilità e listino dedicato:'
+      customerType === 'Professionista'
+        ? 'Salve Sovac, siamo un’OFFICINA / FLOTTA / NOLEGGIO e vorremmo verificare disponibilità e scontistiche dedicate:'
         : 'Ciao Sovac, sono un cliente privato e vorrei sapere disponibilità e prezzo per:';
     const vehicleLine = plateOrModel.trim()
       ? `\n• Veicolo / Targa: ${plateOrModel.trim()}`
@@ -65,12 +74,16 @@ export function WhatsAppLibrettoModal({
 
   return (
     <div
+      onClick={onClose}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#061428]/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="wa-modal-title"
     >
-      <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+      >
         <div className="flex items-start justify-between gap-4 bg-[#061428] px-6 py-5 text-white">
           <div>
             <p className="text-xs font-medium text-sky-300">
@@ -87,17 +100,17 @@ export function WhatsAppLibrettoModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Chiudi finestra WhatsApp"
+            aria-label="Chiudi finestra WhatsApp (ESC)"
+            autoFocus
             className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="space-y-5 p-6">
-          {/* Customer Path Toggle */}
           <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
-            {(['Privato', 'Officina'] as const).map((mode) => (
+            {(['Privato', 'Professionista'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
@@ -110,17 +123,18 @@ export function WhatsAppLibrettoModal({
               >
                 {mode === 'Privato'
                   ? 'Privato (Ritiro in giornata)'
-                  : 'Officina / Meccanico (Sconto fino 50%)'}
+                  : 'Officina / Flotta / Noleggio (Scontistiche dedicate)'}
               </button>
             ))}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="wa-plate" className="block text-xs font-semibold text-slate-700">
                 Targa o Modello Auto
               </label>
               <input
+                id="wa-plate"
                 type="text"
                 value={plateOrModel}
                 onChange={(e) => setPlateOrModel(e.target.value)}
@@ -130,10 +144,11 @@ export function WhatsAppLibrettoModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="wa-part" className="block text-xs font-semibold text-slate-700">
                 Ricambio richiesto
               </label>
               <input
+                id="wa-part"
                 type="text"
                 value={partNeeded}
                 onChange={(e) => setPartNeeded(e.target.value)}
@@ -143,7 +158,6 @@ export function WhatsAppLibrettoModal({
             </div>
           </div>
 
-          {/* Quick part selection */}
           <div>
             <p className="text-xs font-medium text-slate-500">Seleziona rapidamente un bisogno:</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -164,10 +178,9 @@ export function WhatsAppLibrettoModal({
             </div>
           </div>
 
-          {/* Optional Libretto Photo selector */}
           <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 transition-colors hover:border-[#0066B3] hover:bg-sky-50/40">
             <div className="flex items-center gap-3">
-              <Camera className="h-5 w-5 text-[#0066B3]" />
+              <Camera className="h-5 w-5 text-[#0066B3]" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-slate-800">
                   {fileName ? `Foto pronta: ${fileName}` : 'Allega promemoria foto libretto'}
@@ -186,10 +199,9 @@ export function WhatsAppLibrettoModal({
                 if (file) setFileName(file.name);
               }}
             />
-            {fileName && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />}
+            {fileName && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />}
           </label>
 
-          {/* Message Preview */}
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-semibold text-slate-500">
@@ -200,7 +212,7 @@ export function WhatsAppLibrettoModal({
                 onClick={handleCopy}
                 className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#0066B3] hover:underline"
               >
-                <Copy className="h-3.5 w-3.5" />
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 {copied ? 'Copiato!' : 'Copia testo'}
               </button>
             </div>
@@ -219,7 +231,7 @@ export function WhatsAppLibrettoModal({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-emerald-500"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Apri WhatsApp e Invia
             </a>
           </div>
