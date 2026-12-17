@@ -49,31 +49,41 @@ export function Footer() {
           </div>
 
           <div className="space-y-2.5 text-sm md:col-span-2">
-            <p className="font-display text-sm font-bold text-white">Pagine</p>
+            <p className="font-display text-sm font-bold text-white">Sezioni</p>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/" className="text-slate-300 hover:text-white">
-                  Home
+                <Link to="/#percorsi" className="text-slate-300 hover:text-white">
+                  Privati &amp; Officine
                 </Link>
               </li>
               <li>
-                <Link to="/ricambi" className="text-slate-300 hover:text-white">
+                <Link to="/#marchi" className="text-slate-300 hover:text-white">
                   Ricambi &amp; 22 Marchi
                 </Link>
               </li>
               <li>
-                <Link to="/officine-flotte" className="text-slate-300 hover:text-white">
+                <Link to="/#capannone" className="text-slate-300 hover:text-white">
+                  Storia &amp; Capannone
+                </Link>
+              </li>
+              <li>
+                <Link to="/#officine-b2b" className="text-slate-300 hover:text-white">
                   Officine, Flotte &amp; Noleggi
                 </Link>
               </li>
               <li>
-                <Link to="/chi-siamo" className="text-slate-300 hover:text-white">
-                  Chi Siamo &amp; Capannone
+                <Link to="/#recensioni" className="text-slate-300 hover:text-white">
+                  Recensioni Google
                 </Link>
               </li>
               <li>
-                <Link to="/contatti" className="text-slate-300 hover:text-white">
-                  Mappa, Orari &amp; FAQ
+                <Link to="/#contatti-mappa" className="text-slate-300 hover:text-white">
+                  Mappa, Orari &amp; Contatti
+                </Link>
+              </li>
+              <li>
+                <Link to="/#faq" className="text-slate-300 hover:text-white">
+                  Domande Frequenti
                 </Link>
               </li>
             </ul>

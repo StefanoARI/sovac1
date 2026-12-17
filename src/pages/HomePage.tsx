@@ -2,12 +2,22 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Camera, Phone } from 'lucide-react';
 import { AudiencePathsSection } from '../components/AudiencePathsSection';
+import { B2BWorkshopSection } from '../components/B2BWorkshopSection';
 import { BrandLogoMarquee } from '../components/BrandLogoMarquee';
+import { BrandLogoWall } from '../components/BrandLogoWall';
+import { FAQSection } from '../components/FAQSection';
+import { GalleryAndStory } from '../components/GalleryAndStory';
+import { LocationAndContactSection } from '../components/LocationAndContactSection';
 import { PageMeta } from '../components/PageMeta';
 import { ParallaxHeroVideo, ScrollReveal } from '../components/ScrollMotion';
 import { VerifiedReviewsSection } from '../components/VerifiedReviewsSection';
 import { WhySovacComparison } from '../components/WhySovacComparison';
-import { PRODUCT_CATEGORIES, SOVAC_CONTACT, SOVAC_IMAGES } from '../data/sovacData';
+import {
+  PRODUCT_CATEGORIES,
+  SOVAC_CONTACT,
+  SOVAC_IMAGES,
+  TIMELINE_STEPS,
+} from '../data/sovacData';
 
 interface HomePageProps {
   onOpenWhatsAppModal: (presetPart?: string) => void;
@@ -24,7 +34,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
         path="/"
       />
 
-      {/* HERO SECTION — Clear Workshop Video */}
+      {/* 1. HERO SECTION — Clear Workshop Video */}
       <section className="relative overflow-hidden bg-[#061428] text-white">
         <ParallaxHeroVideo
           videoSrc={SOVAC_IMAGES.heroWorkshopVideo}
@@ -47,7 +57,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 Sovac Ricambi Auto
               </h1>
 
-              <p className="mt-5 max-w-xl rounded-xl bg-[#061428]/45 p-3.5 text-base leading-relaxed text-slate-100 backdrop-blur-[2px] sm:p-0 sm:bg-transparent sm:backdrop-blur-none sm:text-lg">
+              <p className="mt-5 max-w-xl rounded-xl bg-[#061428]/45 p-3.5 text-base leading-relaxed text-slate-100 backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:text-lg sm:backdrop-blur-none">
                 Nel nuovo capannone di Brembate{' '}
                 <strong className="font-semibold text-white">Sovac S.r.l.</strong> affianca privati,
                 officine, <strong className="font-semibold text-white">flotte aziendali</strong> e{' '}
@@ -75,7 +85,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 </a>
 
                 <Link
-                  to="/contatti"
+                  to="/#contatti-mappa"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#061428]/55 px-5 py-3.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 backdrop-blur-sm transition-colors hover:bg-white/15"
                 >
                   <span>Mappa &amp; Contatti</span>
@@ -88,7 +98,6 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
               </p>
             </motion.div>
 
-            {/* Hero Right Warehouse Card */}
             <motion.div
               initial={prefersReducedMotion ? undefined : { opacity: 0, x: 18, scale: 0.98 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -123,7 +132,6 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
             </motion.div>
           </div>
 
-          {/* 4-column Proof Strip */}
           <motion.div
             initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -170,13 +178,13 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
         </div>
       </section>
 
-      {/* Two Path Boxes from sovac2 ("Per le officine, flotte e noleggi" / "Per i privati") */}
+      {/* 2. BOX PER OFFICINE, FLOTTE, NOLEGGI & PRIVATI (da sovac2 nel tema sovac1) */}
       <AudiencePathsSection onOpenWhatsAppModal={onOpenWhatsAppModal} />
 
-      {/* Animated Brand Logo Strip with Real Logos (Grayscale -> Color on Hover) */}
+      {/* 3. STRISCIA LOGHI ANIMATA CON LOGHI REALI GRIGI -> COLORATI AL MOUSE (da sovac2) */}
       <BrandLogoMarquee onSelectBrandForWhatsApp={onOpenWhatsAppModal} />
 
-      {/* Quick Product Categories Preview */}
+      {/* 4. CATEGORIE RICAMBI & PARETE 22 MARCHI */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -188,13 +196,6 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 Le 6 aree principali di fornitura
               </h2>
             </div>
-            <Link
-              to="/ricambi"
-              className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold text-[#061428] whitespace-nowrap shrink-0 transition-colors hover:border-[#0066B3] hover:text-[#0066B3] sm:self-auto"
-            >
-              <span>Esplora tutti i 22 marchi</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </ScrollReveal>
 
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -240,11 +241,55 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
         </div>
       </section>
 
-      {/* Why Choose Sovac vs Buying Online Comparison Box */}
+      <BrandLogoWall onSelectBrandForWhatsApp={onOpenWhatsAppModal} />
+
+      {/* 5. BOX CONFRONTO: PERCHÉ SCEGLIERE L'AUTORICAMBI A BREMBATE INVECE DI COMPRARE ONLINE (da sovac2) */}
       <WhySovacComparison />
 
-      {/* Verified Google Maps Reviews Section */}
+      {/* 6. TIMELINE STORIA DAL 1978 + GALLERIA CAPANNONE CON LIGHTBOX */}
+      <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="mb-10 max-w-2xl">
+            <p className="text-sm font-semibold text-[#0066B3]">Chi siamo · Dal 1978</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#061428] text-balance sm:text-4xl">
+              Una tradizione radicata sul territorio dal 1978
+            </h2>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {TIMELINE_STEPS.map((step, index) => (
+              <ScrollReveal key={step.period} delay={index * 0.06}>
+                <article className="flex h-full flex-col justify-between space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                  <div className="space-y-2.5">
+                    <span className="inline-block font-display text-2xl font-extrabold text-[#0066B3] tabular-nums">
+                      {step.period}
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-[#061428]">{step.title}</h3>
+                    <p className="text-sm leading-relaxed text-slate-600">{step.description}</p>
+                  </div>
+                  <div className="border-t border-slate-200 pt-3 text-xs font-medium text-slate-500 tabular-nums">
+                    Tappa {index + 1} di {TIMELINE_STEPS.length}
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <GalleryAndStory />
+
+      {/* 7. OFFICINE, FLOTTE AZIENDALI & NOLEGGIO MEZZI (B2B) */}
+      <B2BWorkshopSection />
+
+      {/* 8. RECENSIONI VERIFICATE GOOGLE MAPS */}
       <VerifiedReviewsSection />
+
+      {/* 9. MAPPA INTERATTIVA & MODULO CONTATTO */}
+      <LocationAndContactSection />
+
+      {/* 10. ORARI & DOMANDE FREQUENTI */}
+      <FAQSection onOpenWhatsAppModal={() => onOpenWhatsAppModal('')} />
     </>
   );
 }

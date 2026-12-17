@@ -4,7 +4,7 @@ import Lenis from 'lenis';
 import { useReducedMotion } from 'motion/react';
 
 export function SmoothScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const prefersReducedMotion = useReducedMotion();
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -53,7 +53,7 @@ export function SmoothScrollManager() {
       lenisRef.current.scrollTo(0, { immediate: true });
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [pathname, hash, prefersReducedMotion]);
+  }, [pathname, hash, key, prefersReducedMotion]);
 
   return null;
 }

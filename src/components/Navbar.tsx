@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Camera, Menu, Phone, X } from 'lucide-react';
 import { SOVAC_CONTACT, SOVAC_IMAGES } from '../data/sovacData';
 
@@ -8,11 +8,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Ricambi & Marchi', to: '/ricambi' },
-  { label: 'Officine & Flotte', to: '/officine-flotte' },
-  { label: 'Chi Siamo', to: '/chi-siamo' },
-  { label: 'Contatti & FAQ', to: '/contatti' },
+  { label: 'Percorsi', to: '/#percorsi' },
+  { label: 'Marchi', to: '/#marchi' },
+  { label: 'Galleria', to: '/#capannone' },
+  { label: 'Officine & Flotte', to: '/#officine-b2b' },
+  { label: 'Recensioni', to: '/#recensioni' },
+  { label: 'Mappa & Contatti', to: '/#contatti-mappa' },
 ];
 
 export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
@@ -34,7 +35,7 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
           to="/"
           onClick={() => setMobileOpen(false)}
           className="flex items-center whitespace-nowrap shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066B3]"
-          aria-label="Sovac S.r.l. Home"
+          aria-label="Sovac S.r.l. Torna in cima"
         >
           <img
             src={SOVAC_IMAGES.logo}
@@ -45,31 +46,16 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
 
         <nav
           aria-label="Navigazione principale"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 xl:gap-6"
         >
           {NAV_LINKS.map((link) => (
-            <NavLink
+            <Link
               key={link.to}
               to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) =>
-                `relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066B3] ${
-                  isActive ? 'font-semibold text-[#0066B3]' : 'text-slate-600 hover:text-[#0066B3]'
-                }`
-              }
+              className="relative py-1 whitespace-nowrap shrink-0 text-slate-600 transition-colors hover:text-[#0066B3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066B3]"
             >
-              {({ isActive }) => (
-                <>
-                  {link.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-[#0066B3]"
-                    />
-                  )}
-                </>
-              )}
-            </NavLink>
+              {link.label}
+            </Link>
           ))}
         </nav>
 
@@ -99,7 +85,11 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
             aria-expanded={mobileOpen}
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden hover:bg-slate-100"
           >
-            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -108,21 +98,14 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
         <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           <nav aria-label="Navigazione mobile" className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => (
-              <NavLink
+              <Link
                 key={link.to}
                 to={link.to}
-                end={link.to === '/'}
                 onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-[#0066B3]/10 font-semibold text-[#0066B3]'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-[#0066B3]'
-                  }`
-                }
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-[#0066B3]"
               >
                 {link.label}
-              </NavLink>
+              </Link>
             ))}
 
             <div className="mt-2 grid grid-cols-1 gap-2 sm:hidden">

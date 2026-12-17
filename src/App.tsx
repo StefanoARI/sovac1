@@ -7,11 +7,7 @@ import { Navbar } from './components/Navbar';
 import { ScrollProgressBar } from './components/ScrollMotion';
 import { SmoothScrollManager } from './components/SmoothScrollManager';
 import { WhatsAppLibrettoModal } from './components/WhatsAppLibrettoConverter';
-import { ChiSiamoPage } from './pages/ChiSiamoPage';
-import { ContattiPage } from './pages/ContattiPage';
 import { HomePage } from './pages/HomePage';
-import { OfficineFlottePage } from './pages/OfficineFlottePage';
-import { RicambiPage } from './pages/RicambiPage';
 
 function AppShell() {
   const location = useLocation();
@@ -76,19 +72,6 @@ function AppShell() {
           >
             <Routes location={location}>
               <Route path="/" element={<HomePage onOpenWhatsAppModal={openWhatsAppForPart} />} />
-              <Route
-                path="/ricambi"
-                element={<RicambiPage onOpenWhatsAppModal={openWhatsAppForPart} />}
-              />
-              <Route
-                path="/officine-flotte"
-                element={<OfficineFlottePage onOpenWhatsAppModal={openWhatsAppForPart} />}
-              />
-              <Route path="/chi-siamo" element={<ChiSiamoPage />} />
-              <Route
-                path="/contatti"
-                element={<ContattiPage onOpenWhatsAppModal={openWhatsAppForPart} />}
-              />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </motion.div>

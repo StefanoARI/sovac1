@@ -75,7 +75,7 @@ export function AudiencePathsSection({ onOpenWhatsAppModal }: AudiencePathsSecti
                       <span>Richiedi listino su WhatsApp</span>
                     </button>
                     <Link
-                      to="/officine-flotte"
+                      to="/#officine-b2b"
                       className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-[#061428] whitespace-nowrap shrink-0 transition-colors hover:border-[#0066B3] hover:text-[#0066B3]"
                     >
                       <span>Attiva fornitura B2B</span>
@@ -143,7 +143,7 @@ export function AudiencePathsSection({ onOpenWhatsAppModal }: AudiencePathsSecti
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  to="/contatti"
+                  to="/#contatti-mappa"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066B3] px-5 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#005294]"
                 >
                   <span>Vieni a trovarci</span>
