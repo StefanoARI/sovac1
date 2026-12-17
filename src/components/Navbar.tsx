@@ -12,8 +12,7 @@ const NAV_LINKS = [
   { label: 'Marchi', to: '/#marchi' },
   { label: 'Galleria', to: '/#capannone' },
   { label: 'Officine & Flotte', to: '/#officine-b2b' },
-  { label: 'Recensioni', to: '/#recensioni' },
-  { label: 'Mappa & Contatti', to: '/#contatti-mappa' },
+  { label: 'Contatti', to: '/#contatti-mappa' },
 ];
 
 export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
@@ -30,7 +29,7 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
@@ -46,13 +45,13 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
 
         <nav
           aria-label="Navigazione principale"
-          className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 xl:gap-6"
+          className="hidden flex-1 items-center justify-center gap-6 text-sm font-medium text-slate-600 lg:flex xl:gap-8"
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="relative py-1 whitespace-nowrap shrink-0 text-slate-600 transition-colors hover:text-[#0066B3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066B3]"
+              className="relative py-1 whitespace-nowrap shrink-0 text-slate-700 transition-colors hover:text-[#0066B3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0066B3]"
             >
               {link.label}
             </Link>
@@ -75,7 +74,7 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
             className="hidden sm:inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0066B3] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#005294] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B3]"
           >
             <Camera className="h-4 w-4" aria-hidden="true" />
-            Verifica Pezzo col Libretto
+            Verifica Libretto
           </button>
 
           <button

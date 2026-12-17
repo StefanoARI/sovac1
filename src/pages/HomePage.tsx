@@ -41,23 +41,23 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
           posterSrc={SOVAC_IMAGES.heroWorkshopPoster}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="grid items-stretch gap-10 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <motion.div
               initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col justify-center lg:col-span-7"
+              className="flex flex-col items-start lg:col-span-7"
             >
-              <p className="inline-flex w-fit items-center rounded-full border border-sky-300/30 bg-[#061428]/55 px-3 py-1 text-xs font-semibold text-sky-300 backdrop-blur-xs">
+              <p className="inline-flex items-center rounded-full border border-sky-300/30 bg-[#061428]/60 px-3.5 py-1 text-xs font-semibold text-sky-300 backdrop-blur-xs">
                 Brembate (BG) · Bergamo, Milano e Monza · Dal 1978
               </p>
 
-              <h1 className="mt-4 font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold leading-[1.06] tracking-tight text-white text-balance drop-shadow-md">
+              <h1 className="mt-4 font-display text-[clamp(2.35rem,4.2vw,3.85rem)] font-bold leading-[1.06] tracking-tight text-white text-balance drop-shadow-md">
                 Sovac Ricambi Auto
               </h1>
 
-              <p className="mt-5 max-w-xl rounded-xl bg-[#061428]/45 p-3.5 text-base leading-relaxed text-slate-100 backdrop-blur-[2px] sm:bg-transparent sm:p-0 sm:text-lg sm:backdrop-blur-none">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-100 drop-shadow-xs sm:text-lg">
                 Nel nuovo capannone di Brembate{' '}
                 <strong className="font-semibold text-white">Sovac S.r.l.</strong> affianca privati,
                 officine, <strong className="font-semibold text-white">flotte aziendali</strong> e{' '}
@@ -66,7 +66,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 esatto per auto e furgoni e lo prepariamo con scontistiche dedicate.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => onOpenWhatsAppModal('Verifica ricambio con foto libretto')}
@@ -83,19 +83,18 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                   <Phone className="h-4 w-4 text-sky-300" aria-hidden="true" />
                   <span>Chiama {SOVAC_CONTACT.phoneDisplay}</span>
                 </a>
+              </div>
 
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-200">
+                <span>Lun–Ven 08:30–12:00 / 14:00–18:30 · Sab 08:30–12:00</span>
                 <Link
                   to="/#contatti-mappa"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#061428]/55 px-5 py-3.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 backdrop-blur-sm transition-colors hover:bg-white/15"
+                  className="inline-flex items-center gap-1 font-semibold text-sky-300 hover:text-white hover:underline"
                 >
                   <span>Mappa &amp; Contatti</span>
-                  <ArrowRight className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-              <p className="mt-3 text-xs text-slate-200 drop-shadow-xs">
-                Orari: Lun–Ven 08:30–12:00 / 14:00–18:30 · Sabato 08:30–12:00 · Ritiro in giornata a
-                Brembate.
-              </p>
             </motion.div>
 
             <motion.div
@@ -108,7 +107,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
               }}
               className="lg:col-span-5"
             >
-              <div className="relative h-full min-h-[280px] overflow-hidden rounded-2xl border border-white/25 bg-[#0a1d37]/85 shadow-2xl">
+              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-white/25 bg-[#0a1d37]/85 shadow-2xl">
                 <img
                   src={SOVAC_IMAGES.heroWarehouse}
                   alt="Nuovo capannone Sovac Ricambi Auto a Brembate organizzato su due piani con scorte pronte"
@@ -140,7 +139,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
               delay: prefersReducedMotion ? 0 : 0.18,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 lg:grid-cols-4"
+            className="mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 text-center sm:text-left lg:grid-cols-4"
           >
             <div>
               <p className="font-display text-2xl font-bold text-white tabular-nums sm:text-3xl">
