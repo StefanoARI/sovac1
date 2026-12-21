@@ -1,14 +1,22 @@
-import { ReactNode, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
+import {
+  animate,
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 
-const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const PRECISION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ScrollProgressBar() {
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
+    stiffness: 260,
+    damping: 34,
     restDelta: 0.001,
   });
 
@@ -18,7 +26,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#0066B3] via-[#38bdf8] to-emerald-400"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#0066B3] via-[#38BDF8] to-emerald-500 will-change-transform"
     />
   );
 }
@@ -28,6 +36,8 @@ interface ScrollRevealProps {
   className?: string;
   delay?: number;
   direction?: 'up' | 'left' | 'right' | 'none';
+  distance?: number;
+  duration?: number;
 }
 
 export function ScrollReveal({
@@ -35,6 +45,8 @@ export function ScrollReveal({
   className = '',
   delay = 0,
   direction = 'up',
+  distance = 18,
+  duration = 0.62,
 }: ScrollRevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -44,11 +56,11 @@ export function ScrollReveal({
 
   const initialOffset =
     direction === 'up'
-      ? { y: 20, x: 0 }
+      ? { y: distance, x: 0 }
       : direction === 'left'
-      ? { x: -20, y: 0 }
+      ? { x: -distance, y: 0 }
       : direction === 'right'
-      ? { x: 20, y: 0 }
+      ? { x: distance, y: 0 }
       : { x: 0, y: 0 };
 
   return (
@@ -57,14 +69,64 @@ export function ScrollReveal({
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.5,
+        duration,
         delay,
-        ease: EDITORIAL_EASE,
+        ease: PRECISION_EASE,
       }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+interface AnimatedCounterProps {
+  from?: number;
+  to: number;
+  duration?: number;
+  delay?: number;
+  prefix?: string;
+  suffix?: string;
+  triggerOnMount?: boolean;
+}
+
+export function AnimatedCounter({
+  from = 0,
+  to,
+  duration = 0.9,
+  delay = 0.25,
+  prefix = '',
+  suffix = '',
+  triggerOnMount = false,
+}: AnimatedCounterProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const [display, setDisplay] = useState(prefersReducedMotion ? to : from);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplay(to);
+      return;
+    }
+    if (!triggerOnMount && !inView) return;
+
+    const controls = animate(from, to, {
+      duration,
+      delay,
+      ease: PRECISION_EASE,
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+
+    return () => controls.stop();
+  }, [from, to, duration, delay, triggerOnMount, inView, prefersReducedMotion]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {prefix}
+      {display}
+      {suffix}
+    </span>
   );
 }
 
@@ -76,9 +138,22 @@ interface ParallaxHeroVideoProps {
 export function ParallaxHeroVideo({ videoSrc, posterSrc }: ParallaxHeroVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    setIsDesktop(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 800], [0, 90]);
-  const scale = useTransform(scrollY, [0, 800], [1, 1.06]);
+  // Maximum ~5-6% parallax on desktop only, zero on mobile or reduced-motion
+  const y = useTransform(scrollY, [0, 800], [0, 44]);
+  const scale = useTransform(scrollY, [0, 800], [1, 1.04]);
+
+  const enableParallax = !prefersReducedMotion && isDesktop;
 
   return (
     <div
@@ -87,7 +162,7 @@ export function ParallaxHeroVideo({ videoSrc, posterSrc }: ParallaxHeroVideoProp
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <motion.div
-        style={prefersReducedMotion ? undefined : { y, scale }}
+        style={enableParallax ? { y, scale } : undefined}
         className="h-full w-full will-change-transform"
       >
         <video
@@ -102,9 +177,8 @@ export function ParallaxHeroVideo({ videoSrc, posterSrc }: ParallaxHeroVideoProp
           <source src={videoSrc} type="video/mp4" />
         </video>
       </motion.div>
-      {/* Focused readability scrim: keeps the workshop video vivid and clear while preserving text contrast */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#061428]/82 via-[#061428]/48 to-[#061428]/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#061428]/85 via-transparent to-[#061428]/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#061428]/85 via-[#061428]/52 to-[#061428]/24" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#061428]/88 via-transparent to-[#061428]/32" />
     </div>
   );
 }

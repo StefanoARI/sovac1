@@ -22,7 +22,21 @@ export function BrandLogoMarquee({ onSelectBrandForWhatsApp }: BrandLogoMarqueeP
         </p>
       </div>
 
-      <div className="marquee-wrapper relative overflow-hidden">
+      <div className="marquee-wrapper relative overflow-hidden touch-pan-y">
+        {/* Soft horizontal edge fades */}
+        {!prefersReducedMotion && (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white via-white/80 to-transparent sm:w-24"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white via-white/80 to-transparent sm:w-24"
+            />
+          </>
+        )}
+
         <div
           className={`animate-marquee items-center gap-5 px-4 sm:gap-7 ${
             prefersReducedMotion ? 'flex-wrap justify-center' : ''
@@ -31,12 +45,12 @@ export function BrandLogoMarquee({ onSelectBrandForWhatsApp }: BrandLogoMarqueeP
           {trackBrands.map((brand, idx) => {
             const isDuplicate = idx >= PARTNER_BRANDS.length;
             const inner = (
-              <div className="group flex h-16 w-40 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 transition-all duration-300 hover:border-[#0066B3]/50 hover:bg-white hover:shadow-md">
+              <div className="flex h-16 w-40 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 transition-all duration-300 group-hover:border-[#0066B3]/50 group-hover:bg-white group-hover:shadow-md group-focus-visible:border-[#0066B3]/50 group-focus-visible:bg-white group-focus-visible:shadow-md">
                 <img
                   src={brand.logoPath}
                   alt={`Logo ${brand.name}`}
                   loading="lazy"
-                  className="max-h-9 max-w-[120px] w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105"
+                  className="max-h-9 max-w-[120px] w-auto object-contain grayscale opacity-70 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:scale-105"
                 />
               </div>
             );
@@ -50,7 +64,7 @@ export function BrandLogoMarquee({ onSelectBrandForWhatsApp }: BrandLogoMarqueeP
                   aria-hidden={isDuplicate || undefined}
                   aria-label={`Verifica disponibilità ricambi marca ${brand.name}`}
                   onClick={() => onSelectBrandForWhatsApp(`Ricambio marca ${brand.name}`)}
-                  className="cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B3]"
+                  className="group cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066B3]"
                 >
                   {inner}
                 </button>
@@ -58,7 +72,7 @@ export function BrandLogoMarquee({ onSelectBrandForWhatsApp }: BrandLogoMarqueeP
             }
 
             return (
-              <div key={`${brand.name}-${idx}`} aria-hidden={isDuplicate || undefined}>
+              <div key={`${brand.name}-${idx}`} className="group" aria-hidden={isDuplicate || undefined}>
                 {inner}
               </div>
             );

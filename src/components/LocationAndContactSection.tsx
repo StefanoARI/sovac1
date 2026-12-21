@@ -9,6 +9,7 @@ import {
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   CheckCircle2,
   Clock,
@@ -21,7 +22,8 @@ import {
   Send,
 } from 'lucide-react';
 import { SOVAC_CONTACT } from '../data/sovacData';
-import { ScrollReveal } from './ScrollMotion';
+import { getSovacOpeningStatus } from '../utils/openingHours';
+import { PRECISION_EASE, ScrollReveal } from './ScrollMotion';
 
 type ZoneId = 'brembate' | 'bergamo' | 'monza' | 'milano';
 
@@ -31,6 +33,8 @@ interface ZoneConfig {
   query: string;
   role: string;
   zoom: number;
+  // Coordinates inside illustrated territory SVG (viewBox 640x360)
+  svgPoint: { x: number; y: number };
 }
 
 const SERVICE_ZONES: ZoneConfig[] = [
@@ -40,6 +44,7 @@ const SERVICE_ZONES: ZoneConfig[] = [
     query: 'Brembate, Bergamo, Italia',
     role: 'Sede operativa · Nuovo capannone & parcheggio',
     zoom: 13,
+    svgPoint: { x: 350, y: 170 },
   },
   {
     id: 'bergamo',
@@ -47,6 +52,7 @@ const SERVICE_ZONES: ZoneConfig[] = [
     query: 'Bergamo, Italia',
     role: 'Consegne furgone 3 volte al giorno',
     zoom: 12,
+    svgPoint: { x: 470, y: 112 },
   },
   {
     id: 'monza',
@@ -54,6 +60,7 @@ const SERVICE_ZONES: ZoneConfig[] = [
     query: 'Monza, Italia',
     role: 'Copertura officine, flotte e ritiro rapido',
     zoom: 12,
+    svgPoint: { x: 225, y: 196 },
   },
   {
     id: 'milano',
@@ -61,6 +68,7 @@ const SERVICE_ZONES: ZoneConfig[] = [
     query: 'Milano, Italia',
     role: 'Consegne in giornata su ordinazione',
     zoom: 11,
+    svgPoint: { x: 135, y: 265 },
   },
 ];
 
@@ -224,6 +232,186 @@ function InnerSovacMap({
   );
 }
 
+function IllustratedTerritoryMap({
+  activeZone,
+  onSelectZone,
+}: {
+  activeZone: ZoneId;
+  onSelectZone: (id: ZoneId) => void;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const hq = SERVICE_ZONES[0];
+  const current = SERVICE_ZONES.find((z) => z.id === activeZone) ?? hq;
+
+  const ctrlX = (hq.svgPoint.x + current.svgPoint.x) / 2;
+  const ctrlY = Math.min(hq.svgPoint.y, current.svgPoint.y) - 34;
+  const routePath = `M ${hq.svgPoint.x} ${hq.svgPoint.y} Q ${ctrlX} ${ctrlY} ${current.svgPoint.x} ${current.svgPoint.y}`;
+
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#061428]">
+      {/* Subtle technical coordinate grid + illustrated Lombardy route SVG */}
+      <svg
+        viewBox="0 0 640 360"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="sovac-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path
+              d="M 40 0 L 0 0 0 40"
+              fill="none"
+              stroke="rgba(148, 163, 184, 0.08)"
+              strokeWidth="1"
+            />
+          </pattern>
+          <radialGradient id="sovac-hq-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="rgba(56, 189, 248, 0.25)" />
+            <stop offset="100%" stopColor="rgba(6, 20, 40, 0)" />
+          </radialGradient>
+        </defs>
+
+        <rect width="640" height="360" fill="url(#sovac-grid)" />
+        <circle cx={hq.svgPoint.x} cy={hq.svgPoint.y} r="130" fill="url(#sovac-hq-glow)" />
+
+        {/* Subtle A4 highway corridor arc */}
+        <path
+          d="M 70 285 Q 250 205 540 96"
+          fill="none"
+          stroke="rgba(148, 163, 184, 0.16)"
+          strokeWidth="2"
+        />
+
+        {/* Animated dashed route line from Brembate HQ to selected zone */}
+        {activeZone !== 'brembate' && (
+          <motion.path
+            key={activeZone}
+            d={routePath}
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth="2.5"
+            strokeDasharray="6 6"
+            strokeLinecap="round"
+            initial={prefersReducedMotion ? { pathLength: 1, opacity: 0.9 } : { pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.95 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: PRECISION_EASE }}
+          />
+        )}
+
+        {/* Secondary zone pins */}
+        {SERVICE_ZONES.filter((z) => z.id !== 'brembate').map((z) => {
+          const selected = z.id === activeZone;
+          return (
+            <g
+              key={z.id}
+              className="cursor-pointer"
+              onClick={() => onSelectZone(z.id)}
+            >
+              <circle
+                cx={z.svgPoint.x}
+                cy={z.svgPoint.y}
+                r={selected ? 16 : 11}
+                fill={selected ? 'rgba(56, 189, 248, 0.22)' : 'rgba(14, 165, 233, 0.12)'}
+              />
+              <circle
+                cx={z.svgPoint.x}
+                cy={z.svgPoint.y}
+                r={selected ? 6.5 : 5}
+                fill={selected ? '#38BDF8' : '#0066B3'}
+                stroke="#ffffff"
+                strokeWidth="1.75"
+              />
+              <text
+                x={z.svgPoint.x}
+                y={z.svgPoint.y - 14}
+                textAnchor="middle"
+                fill={selected ? '#ffffff' : '#cbd5e1'}
+                fontSize="11.5"
+                fontWeight={selected ? '700' : '600'}
+                fontFamily="DM Sans, sans-serif"
+              >
+                {z.id === 'bergamo' ? 'Bergamo' : z.id === 'monza' ? 'Monza' : 'Milano'}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Brembate HQ Pin with discrete blue pulse */}
+        <g className="cursor-pointer" onClick={() => onSelectZone('brembate')}>
+          {!prefersReducedMotion && (
+            <motion.circle
+              cx={hq.svgPoint.x}
+              cy={hq.svgPoint.y}
+              r={10}
+              fill="none"
+              stroke="#38BDF8"
+              strokeWidth="2"
+              initial={{ r: 10, opacity: 0.7 }}
+              animate={{ r: 28, opacity: 0 }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+            />
+          )}
+          <circle
+            cx={hq.svgPoint.x}
+            cy={hq.svgPoint.y}
+            r="9"
+            fill="#0066B3"
+            stroke="#ffffff"
+            strokeWidth="2.5"
+          />
+          <text
+            x={hq.svgPoint.x}
+            y={hq.svgPoint.y - 17}
+            textAnchor="middle"
+            fill="#ffffff"
+            fontSize="12.5"
+            fontWeight="700"
+            fontFamily="Outfit, sans-serif"
+          >
+            Sovac · Brembate (BG)
+          </text>
+        </g>
+      </svg>
+
+      {/* Top/Bottom interactive overlay card */}
+      <div className="relative z-10 mt-auto flex flex-wrap items-end justify-between gap-4 p-5 sm:p-6">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: PRECISION_EASE }}
+            className="max-w-sm rounded-xl border border-white/15 bg-[#061428]/88 px-4 py-3 backdrop-blur-md"
+          >
+            <p className="text-[11px] font-semibold text-sky-300 uppercase tracking-wider">
+              {current.label}
+            </p>
+            <p className="mt-1 text-sm font-semibold text-white">{current.role}</p>
+            <p className="mt-1 text-xs text-slate-300">
+              Parcheggio privato fronte ingresso (~10 posti) · Consegne 3 volte al giorno.
+            </p>
+          </motion.div>
+        </AnimatePresence>
+
+        <a
+          href={SOVAC_CONTACT.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-2 rounded-xl bg-[#0066B3] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition-all duration-200 hover:bg-[#005294] active:scale-[0.98]"
+        >
+          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Apri su Google Maps</span>
+          <ExternalLink
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function LocationAndContactSection() {
   const [activeZone, setActiveZone] = useState<ZoneId>('brembate');
   const [formRole, setFormRole] = useState<'Privato' | 'Professionista'>('Privato');
@@ -231,15 +419,22 @@ export function LocationAndContactSection() {
   const [contactInput, setContactInput] = useState('');
   const [vehicleOrVat, setVehicleOrVat] = useState('');
   const [message, setMessage] = useState('');
+  const [consent, setConsent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  const prefersReducedMotion = useReducedMotion();
+  const openingStatus = getSovacOpeningStatus();
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!senderName.trim() || !contactInput.trim() || !message.trim()) {
       setErrorMsg('Compila Nome/Azienda, Telefono o Email e la richiesta.');
+      return;
+    }
+    if (!consent) {
+      setErrorMsg('Conferma il consenso al trattamento dei dati per inviare la richiesta.');
       return;
     }
     setErrorMsg(null);
@@ -257,14 +452,31 @@ export function LocationAndContactSection() {
   return (
     <section
       id="contatti-mappa"
-      className="border-y border-slate-200 bg-gradient-to-b from-[#061428] to-[#0a1d37] py-16 text-white sm:py-20"
+      className="overflow-x-clip border-y border-slate-200 bg-gradient-to-b from-[#061428] to-[#0a1d37] py-16 text-white sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-sky-400">
-              Sede di Brembate (BG) &amp; Contatto Immediato
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-sm font-semibold text-sky-400">
+                Sede di Brembate (BG) &amp; Contatto Immediato
+              </p>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                  openingStatus.isOpen
+                    ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+                    : 'border-white/20 bg-white/10 text-slate-200'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    openingStatus.isOpen ? 'bg-emerald-400' : 'bg-slate-400'
+                  }`}
+                  aria-hidden="true"
+                />
+                {openingStatus.label} · {openingStatus.detail}
+              </span>
+            </div>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
               Dove siamo, dove consegniamo e come contattarci subito
             </h2>
@@ -273,11 +485,14 @@ export function LocationAndContactSection() {
             href={SOVAC_CONTACT.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-white/20"
+            className="group inline-flex items-center gap-2 self-start rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-white/20 active:scale-[0.98]"
           >
             <Navigation className="h-4 w-4 text-sky-300" aria-hidden="true" />
             Apri Navigatore Google Maps
-            <ExternalLink className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
+            <ExternalLink
+              className="h-3.5 w-3.5 text-slate-300 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </a>
         </ScrollReveal>
 
@@ -295,20 +510,38 @@ export function LocationAndContactSection() {
                       key={z.id}
                       type="button"
                       onClick={() => setActiveZone(z.id)}
-                      className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                        isActive
-                          ? 'bg-[#0066B3] text-white'
-                          : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
+                      className={`relative cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                        isActive ? 'text-white' : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
                       }`}
                     >
-                      {z.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId={prefersReducedMotion ? undefined : 'map-zone-pill'}
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.24,
+                            ease: PRECISION_EASE,
+                          }}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-lg bg-[#0066B3]"
+                        />
+                      )}
+                      <span className="relative z-10">{z.label}</span>
                     </button>
                   );
                 })}
               </div>
-              <span className="text-xs text-sky-300">
-                {SERVICE_ZONES.find((z) => z.id === activeZone)?.role}
-              </span>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={activeZone}
+                  initial={prefersReducedMotion ? undefined : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+                  className="text-xs text-sky-300"
+                >
+                  {SERVICE_ZONES.find((z) => z.id === activeZone)?.role}
+                </motion.span>
+              </AnimatePresence>
             </div>
 
             <div className="relative h-[380px] w-full sm:h-[440px] lg:h-[480px]">
@@ -326,25 +559,7 @@ export function LocationAndContactSection() {
                   </GoogleMap>
                 </APIProvider>
               ) : (
-                <div className="flex h-full flex-col items-center justify-center bg-[#061428] p-6 text-center">
-                  <MapPin className="h-9 w-9 text-sky-400" aria-hidden="true" />
-                  <p className="mt-3 font-display text-lg font-bold text-white">
-                    Sovac S.r.l. — Area Brembate (BG)
-                  </p>
-                  <p className="mt-1 max-w-sm text-xs text-slate-300">
-                    Area servita: Brembate, Bergamo, Milano e Monza · Parcheggio privato fronte
-                    ingresso (~10 posti).
-                  </p>
-                  <a
-                    href={SOVAC_CONTACT.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0066B3] px-4 py-2 text-xs font-semibold text-white hover:bg-[#005294]"
-                  >
-                    Apri su Google Maps
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </div>
+                <IllustratedTerritoryMap activeZone={activeZone} onSelectZone={setActiveZone} />
               )}
             </div>
 
@@ -388,7 +603,12 @@ export function LocationAndContactSection() {
             className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-2xl sm:p-8 lg:col-span-5"
           >
             {submitted ? (
-              <div className="my-auto py-8 text-center">
+              <motion.div
+                initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: PRECISION_EASE }}
+                className="my-auto py-8 text-center"
+              >
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                   <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                 </div>
@@ -405,7 +625,7 @@ export function LocationAndContactSection() {
                     href={waDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-500"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 active:scale-[0.98]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     Invia subito su WhatsApp ({SOVAC_CONTACT.whatsappDisplay})
@@ -416,7 +636,7 @@ export function LocationAndContactSection() {
                     )}&body=${encodeURIComponent(
                       `Contatto: ${contactInput}\nVeicolo/P.IVA: ${vehicleOrVat}\n\n${message}`
                     )}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50"
                   >
                     <Mail className="h-4 w-4 text-[#0066B3]" aria-hidden="true" />
                     Invia via Email ({SOVAC_CONTACT.email})
@@ -429,7 +649,7 @@ export function LocationAndContactSection() {
                     Invia un’altra richiesta
                   </button>
                 </div>
-              </div>
+              </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="flex h-full flex-col justify-between space-y-4">
                 <div>
@@ -458,22 +678,36 @@ export function LocationAndContactSection() {
                   </p>
 
                   <div className="mt-4 flex items-center gap-1 rounded-xl bg-slate-100 p-1">
-                    {(['Privato', 'Professionista'] as const).map((role) => (
-                      <button
-                        key={role}
-                        type="button"
-                        onClick={() => setFormRole(role)}
-                        className={`flex-1 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-                          formRole === role
-                            ? 'bg-[#061428] text-white shadow-sm'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        {role === 'Privato'
-                          ? 'Privato / Info'
-                          : 'Officina / Flotta / Noleggio'}
-                      </button>
-                    ))}
+                    {(['Privato', 'Professionista'] as const).map((role) => {
+                      const active = formRole === role;
+                      return (
+                        <button
+                          key={role}
+                          type="button"
+                          onClick={() => setFormRole(role)}
+                          className={`relative flex-1 cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold transition-colors duration-200 ${
+                            active ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId={prefersReducedMotion ? undefined : 'contact-role-pill'}
+                              transition={{
+                                duration: prefersReducedMotion ? 0 : 0.24,
+                                ease: PRECISION_EASE,
+                              }}
+                              aria-hidden="true"
+                              className="absolute inset-0 rounded-lg bg-[#061428] shadow-sm"
+                            />
+                          )}
+                          <span className="relative z-10">
+                            {role === 'Privato'
+                              ? 'Privato / Info'
+                              : 'Officina / Flotta / Noleggio'}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -487,8 +721,11 @@ export function LocationAndContactSection() {
                 )}
 
                 <div className="space-y-3.5">
-                  <div>
-                    <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700">
+                  <div className="group">
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                    >
                       {formRole === 'Professionista'
                         ? 'Ragione Sociale / Referente *'
                         : 'Nome e Cognome *'}
@@ -504,13 +741,16 @@ export function LocationAndContactSection() {
                           ? 'Es. Officina / Flotta Bianchi S.r.l.'
                           : 'Es. Marco Verdi'
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                     />
                   </div>
 
                   <div className="grid gap-3.5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="contact-info" className="block text-xs font-semibold text-slate-700">
+                    <div className="group">
+                      <label
+                        htmlFor="contact-info"
+                        className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                      >
                         Telefono o Email *
                       </label>
                       <input
@@ -520,13 +760,13 @@ export function LocationAndContactSection() {
                         value={contactInput}
                         onChange={(e) => setContactInput(e.target.value)}
                         placeholder="Es. 333 123 4567"
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                       />
                     </div>
-                    <div>
+                    <div className="group">
                       <label
                         htmlFor="contact-vehicle"
-                        className="block text-xs font-semibold text-slate-700"
+                        className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
                       >
                         {formRole === 'Professionista'
                           ? 'Partita IVA / Comune'
@@ -542,13 +782,16 @@ export function LocationAndContactSection() {
                             ? 'Es. 01234567890 · Dalmine'
                             : 'Es. Fiat Ducato / AB123CD'
                         }
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="contact-msg" className="block text-xs font-semibold text-slate-700">
+                  <div className="group">
+                    <label
+                      htmlFor="contact-msg"
+                      className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                    >
                       Di quali ricambi o informazioni hai bisogno? *
                     </label>
                     <textarea
@@ -558,17 +801,34 @@ export function LocationAndContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Es. Disponibilità batteria Exide, kit distribuzione o fornitura esterna per flotta aziendale..."
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                     />
                   </div>
+
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 transition-colors hover:border-slate-300">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
+                    />
+                    <span>
+                      Acconsento al trattamento dei dati personali per ricevere risposta alla mia
+                      richiesta da parte di Sovac S.r.l. *
+                    </span>
+                  </label>
                 </div>
 
                 <div className="space-y-2.5 pt-1">
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0066B3] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#005294]"
+                    className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0066B3] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#005294] active:scale-[0.98]"
                   >
-                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <Send
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                     Invia Richiesta al Banco
                   </button>
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500">

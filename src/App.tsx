@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/
 import { FloatingContactButton } from './components/FloatingContactButton';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { ScrollProgressBar } from './components/ScrollMotion';
+import { PRECISION_EASE, ScrollProgressBar } from './components/ScrollMotion';
 import { SmoothScrollManager } from './components/SmoothScrollManager';
 import { WhatsAppLibrettoModal } from './components/WhatsAppLibrettoConverter';
 import { HomePage } from './pages/HomePage';
@@ -67,7 +67,7 @@ function AppShell() {
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{
               duration: prefersReducedMotion ? 0 : 0.24,
-              ease: [0.16, 1, 0.3, 1],
+              ease: PRECISION_EASE,
             }}
           >
             <Routes location={location}>

@@ -8,11 +8,13 @@
     --sovac-navy: #061428;
     --sovac-navy-surface: #0c2240;
     --sovac-azure: #0066b3;
-    --sovac-azure-bright: #0ea5e9;
+    --sovac-azure-bright: #38bdf8;
+    --sovac-emerald: #059669;
   }
 
   html {
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -22,6 +24,10 @@
   .font-mono-code {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
 
   :focus-visible {
@@ -52,6 +58,7 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll 42s linear infinite;
+  will-change: transform;
 }
 
 .marquee-wrapper:hover .animate-marquee,

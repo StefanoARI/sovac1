@@ -4,7 +4,7 @@ import { SOVAC_CONTACT, SOVAC_IMAGES } from '../data/sovacData';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-[#061428] py-14 text-slate-300">
+    <footer className="border-t border-slate-800 bg-[#061428] pt-14 pb-20 text-slate-300 sm:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">

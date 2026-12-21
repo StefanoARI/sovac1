@@ -1,7 +1,8 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { CheckCircle2, MessageCircle, Phone, Send, Truck } from 'lucide-react';
 import { SOVAC_CONTACT, SOVAC_IMAGES } from '../data/sovacData';
-import { ScrollReveal } from './ScrollMotion';
+import { AnimatedCounter, PRECISION_EASE, ScrollReveal } from './ScrollMotion';
 
 type B2BCustomerKind = 'Officina Meccanica' | 'Flotta Aziendale' | 'Noleggio Mezzi';
 
@@ -12,8 +13,17 @@ export function B2BWorkshopSection() {
   const [city, setCity] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [consent, setConsent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  const prefersReducedMotion = useReducedMotion();
+  const vanRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: vanProgress } = useScroll({
+    target: vanRef,
+    offset: ['start end', 'end start'],
+  });
+  const vanPanY = useTransform(vanProgress, [0, 1], [-10, 12]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -23,6 +33,10 @@ export function B2BWorkshopSection() {
     }
     if (phone.replace(/\D/g, '').length < 8) {
       setErrorMsg('Inserisci un numero di telefono valido per essere ricontattato.');
+      return;
+    }
+    if (!consent) {
+      setErrorMsg('Conferma il consenso al trattamento dei dati per inviare la richiesta.');
       return;
     }
     setErrorMsg(null);
@@ -36,7 +50,7 @@ export function B2BWorkshopSection() {
   )}`;
 
   return (
-    <section id="officine-b2b" className="bg-[#061428] py-16 text-white sm:py-20">
+    <section id="officine-b2b" className="overflow-x-clip bg-[#061428] py-16 text-white sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-stretch gap-10 lg:grid-cols-12">
           <ScrollReveal direction="left" className="flex flex-col justify-between lg:col-span-6">
@@ -69,25 +83,31 @@ export function B2BWorkshopSection() {
                 </div>
                 <div>
                   <p className="font-display text-xl font-bold text-white tabular-nums sm:text-2xl">
-                    3 / giorno
+                    <AnimatedCounter to={3} suffix=" / giorno" duration={0.7} delay={0.1} />
                   </p>
                   <p className="mt-1 text-xs text-slate-300">Giri consegna col furgone</p>
                 </div>
                 <div>
                   <p className="font-display text-xl font-bold text-white tabular-nums sm:text-2xl">
-                    12h – 24h
+                    <AnimatedCounter to={12} suffix="h" duration={0.7} delay={0.15} /> –{' '}
+                    <AnimatedCounter to={24} suffix="h" duration={0.8} delay={0.2} />
                   </p>
                   <p className="mt-1 text-xs text-slate-300">Arrivo pezzi su ordinazione</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#0a1d37]">
+            <div
+              ref={vanRef}
+              className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#0a1d37]"
+            >
               <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <img
+                <motion.img
                   src={SOVAC_IMAGES.deliveryVan}
                   alt="Furgone aziendale Sovac parcheggiato fuori dalla sede di Brembate per le consegne a officine e flotte"
-                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  style={prefersReducedMotion ? undefined : { y: vanPanY, scale: 1.06 }}
+                  className="h-full w-full object-cover will-change-transform"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#061428]/90 via-[#061428]/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 p-5">
@@ -108,7 +128,12 @@ export function B2BWorkshopSection() {
           <ScrollReveal direction="right" delay={0.08} className="lg:col-span-6">
             <div className="flex h-full flex-col justify-center rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-xl sm:p-8">
               {submitted ? (
-                <div className="py-6 text-center">
+                <motion.div
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: PRECISION_EASE }}
+                  className="py-6 text-center"
+                >
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                     <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   </div>
@@ -126,7 +151,7 @@ export function B2BWorkshopSection() {
                       href={waB2BLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-500"
+                      className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 active:scale-[0.98]"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       Conferma su WhatsApp ({SOVAC_CONTACT.whatsappDisplay})
@@ -134,12 +159,12 @@ export function B2BWorkshopSection() {
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="cursor-pointer rounded-lg border border-slate-300 px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                      className="cursor-pointer rounded-lg border border-slate-300 px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
                     >
                       Modifica dati
                     </button>
                   </div>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
@@ -162,20 +187,32 @@ export function B2BWorkshopSection() {
                     <div className="mt-1.5 grid grid-cols-1 gap-1.5 rounded-xl bg-slate-100 p-1 sm:grid-cols-3">
                       {(
                         ['Officina Meccanica', 'Flotta Aziendale', 'Noleggio Mezzi'] as const
-                      ).map((kind) => (
-                        <button
-                          key={kind}
-                          type="button"
-                          onClick={() => setCustomerKind(kind)}
-                          className={`cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${
-                            customerKind === kind
-                              ? 'bg-[#061428] text-white shadow-sm'
-                              : 'text-slate-600 hover:text-slate-900'
-                          }`}
-                        >
-                          {kind}
-                        </button>
-                      ))}
+                      ).map((kind) => {
+                        const active = customerKind === kind;
+                        return (
+                          <button
+                            key={kind}
+                            type="button"
+                            onClick={() => setCustomerKind(kind)}
+                            className={`relative cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors duration-200 ${
+                              active ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId={prefersReducedMotion ? undefined : 'b2b-kind-pill'}
+                                transition={{
+                                  duration: prefersReducedMotion ? 0 : 0.24,
+                                  ease: PRECISION_EASE,
+                                }}
+                                aria-hidden="true"
+                                className="absolute inset-0 rounded-lg bg-[#061428] shadow-sm"
+                              />
+                            )}
+                            <span className="relative z-10">{kind}</span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -189,8 +226,11 @@ export function B2BWorkshopSection() {
                   )}
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="b2b-name" className="block text-xs font-semibold text-slate-700">
+                    <div className="group">
+                      <label
+                        htmlFor="b2b-name"
+                        className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                      >
                         Ragione Sociale *
                       </label>
                       <input
@@ -200,11 +240,14 @@ export function B2BWorkshopSection() {
                         value={workshopName}
                         onChange={(e) => setWorkshopName(e.target.value)}
                         placeholder="Es. Autofficina / Azienda S.r.l."
-                        className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="b2b-vat" className="block text-xs font-semibold text-slate-700">
+                    <div className="group">
+                      <label
+                        htmlFor="b2b-vat"
+                        className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                      >
                         Partita IVA *
                       </label>
                       <input
@@ -214,14 +257,17 @@ export function B2BWorkshopSection() {
                         value={vatNumber}
                         onChange={(e) => setVatNumber(e.target.value)}
                         placeholder="Es. 01234567890"
-                        className="font-mono-code mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                        className="font-mono-code mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="b2b-city" className="block text-xs font-semibold text-slate-700">
+                    <div className="group">
+                      <label
+                        htmlFor="b2b-city"
+                        className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                      >
                         Comune e Provincia
                       </label>
                       <input
@@ -230,11 +276,14 @@ export function B2BWorkshopSection() {
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                         placeholder="Es. Brembate / Dalmine / Monza"
-                        className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="b2b-phone" className="block text-xs font-semibold text-slate-700">
+                    <div className="group">
+                      <label
+                        htmlFor="b2b-phone"
+                        className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                      >
                         Telefono o WhatsApp *
                       </label>
                       <input
@@ -244,13 +293,16 @@ export function B2BWorkshopSection() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Es. 333 123 4567"
-                        className="font-mono-code mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                        className="font-mono-code mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="b2b-notes" className="block text-xs font-semibold text-slate-700">
+                  <div className="group">
+                    <label
+                      htmlFor="b2b-notes"
+                      className="block text-xs font-semibold text-slate-700 transition-colors group-focus-within:text-[#0066B3]"
+                    >
                       Parco mezzi, lavorazioni o necessità ricorrenti
                     </label>
                     <textarea
@@ -259,16 +311,33 @@ export function B2BWorkshopSection() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Es. Fornitura esterna furgoni Ducato, flotta aziendale, tagliandi multimarca, distribuzioni..."
-                      className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0066B3] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition-all duration-200 focus:border-[#0066B3] focus:ring-2 focus:ring-[#0066B3]/15 focus:outline-none"
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 transition-colors hover:border-slate-300">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
+                    />
+                    <span>
+                      Acconsento al trattamento dei dati personali per ricevere riscontro alla
+                      richiesta di fornitura B2B da parte di Sovac S.r.l. *
+                    </span>
+                  </label>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <button
                       type="submit"
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0066B3] px-5 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#005294]"
+                      className="group inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0066B3] px-5 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-[#005294] active:scale-[0.98]"
                     >
-                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <Send
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                       Richiedi Listino Dedicato
                     </button>
                     <div className="flex items-center gap-4">
