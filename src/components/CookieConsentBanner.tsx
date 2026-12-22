@@ -69,32 +69,31 @@ export function CookieConsentBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: PRECISION_EASE }}
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-[0_24px_60px_-15px_rgba(6,20,40,0.35)] sm:inset-x-6 sm:bottom-5 sm:p-6"
+          className="fixed inset-x-2.5 bottom-2.5 z-50 mx-auto max-h-[85dvh] max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-[0_24px_60px_-15px_rgba(6,20,40,0.38)] sm:inset-x-6 sm:bottom-5 sm:p-6"
         >
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0066B3]/10 text-[#0066B3]">
-                <Cookie className="h-5 w-5" aria-hidden="true" />
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-2.5 sm:gap-3">
+              <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0066B3]/10 text-[#0066B3] sm:h-9 sm:w-9">
+                <Cookie className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2
                   id="cookie-banner-title"
-                  className="font-display text-base font-bold text-[#061428] sm:text-lg"
+                  className="font-display text-sm font-bold text-[#061428] sm:text-lg"
                 >
                   Preferenze sulla Privacy e Cookie
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  Utilizziamo cookie tecnici necessari al funzionamento del sito e, solo previo
-                  consenso esplicito, servizi di terze parti (Google Maps e Google Places). Puoi
-                  accettare, rifiutare i cookie non necessari oppure personalizzare la scelta in ogni
-                  momento. Consulta la{' '}
+                <p className="mt-1 text-[12px] leading-relaxed text-slate-600 sm:text-sm">
+                  Usiamo cookie tecnici necessari e, previo consenso esplicito, servizi esterni
+                  (Google Maps e Google Places). Puoi accettare, rifiutare i non necessari o
+                  personalizzare. Leggi{' '}
                   <Link
                     to="/cookie-policy"
                     className="font-semibold text-[#0066B3] underline hover:text-[#005294]"
                   >
                     Cookie Policy
                   </Link>{' '}
-                  e la{' '}
+                  e{' '}
                   <Link
                     to="/privacy-policy"
                     className="font-semibold text-[#0066B3] underline hover:text-[#005294]"
@@ -128,9 +127,9 @@ export function CookieConsentBanner() {
                 transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: PRECISION_EASE }}
                 className="overflow-hidden"
               >
-                <div className="mt-4 grid gap-3 border-t border-slate-200 pt-4 sm:grid-cols-3">
+                <div className="mt-3.5 grid gap-2.5 border-t border-slate-200 pt-3.5 sm:mt-4 sm:grid-cols-3 sm:gap-3 sm:pt-4">
                   {/* Technical Necessary */}
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-display text-xs font-bold text-[#061428]">
                         Tecnici &amp; Necessari
@@ -140,14 +139,13 @@ export function CookieConsentBanner() {
                         Sempre attivi
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
-                      Indispensabili per sicurezza, navigazione, moduli e registrazione della tua
-                      scelta di consenso GDPR.
+                    <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                      Indispensabili per sicurezza, moduli e registrazione della scelta GDPR.
                     </p>
                   </div>
 
                   {/* External Media / Google Maps */}
-                  <label className="flex cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-[#0066B3]/50">
+                  <label className="flex cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-[#0066B3]/50 sm:p-3.5">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-display text-xs font-bold text-[#061428]">
@@ -160,15 +158,14 @@ export function CookieConsentBanner() {
                           className="h-4 w-4 cursor-pointer rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
                         />
                       </div>
-                      <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
-                        Abilita Google Maps interattiva e caricamento dinamico recensioni Google
-                        Places.
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                        Abilita Google Maps interattiva e recensioni Google Places.
                       </p>
                     </div>
                   </label>
 
                   {/* Analytics */}
-                  <label className="flex cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-[#0066B3]/50">
+                  <label className="flex cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-3 transition-colors hover:border-[#0066B3]/50 sm:p-3.5">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-display text-xs font-bold text-[#061428]">
@@ -181,9 +178,8 @@ export function CookieConsentBanner() {
                           className="h-4 w-4 cursor-pointer rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
                         />
                       </div>
-                      <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600">
-                        Rilevazione aggregata delle prestazioni e dell’uso delle sezioni senza
-                        profilazione pubblicitaria.
+                      <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                        Misurazione aggregata delle prestazioni senza profilazione pubblicitaria.
                       </p>
                     </div>
                   </label>
@@ -206,23 +202,37 @@ export function CookieConsentBanner() {
             )}
           </AnimatePresence>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-4">
-            <button
-              type="button"
-              onClick={() => setShowDetails((s) => !s)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0066B3] hover:text-[#0066B3]"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{showDetails ? 'Nascondi dettagli' : 'Personalizza'}</span>
-            </button>
+          {/* Responsive mobile-first button layout */}
+          <div className="mt-3.5 flex flex-col gap-2 border-t border-slate-100 pt-3.5 sm:mt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5 sm:pt-4">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowDetails((s) => !s)}
+                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0066B3] hover:text-[#0066B3] sm:flex-none sm:px-4"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{showDetails ? 'Nascondi dettagli' : 'Personalizza'}</span>
+              </button>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+              {showDetails && (
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => handleSave('custom', { externalMedia, analytics })}
+                  className="flex-1 cursor-pointer rounded-xl border border-[#0066B3] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0066B3] transition-colors hover:bg-sky-50 active:scale-[0.98] sm:hidden"
+                >
+                  Salva scelte
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
               {/* Equal visual prominence between Reject & Accept per Garante Privacy */}
               <button
                 type="button"
                 disabled={saving}
                 onClick={() => handleSave('reject_all', { externalMedia: false, analytics: false })}
-                className="cursor-pointer rounded-xl border border-slate-300 bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-200 active:scale-[0.98]"
+                className="cursor-pointer rounded-xl border border-slate-300 bg-slate-100 px-3 py-2.5 text-center text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-200 active:scale-[0.98] sm:px-4"
               >
                 Rifiuta non necessari
               </button>
@@ -232,7 +242,7 @@ export function CookieConsentBanner() {
                   type="button"
                   disabled={saving}
                   onClick={() => handleSave('custom', { externalMedia, analytics })}
-                  className="cursor-pointer rounded-xl border border-[#0066B3] bg-white px-4 py-2.5 text-xs font-semibold text-[#0066B3] transition-colors hover:bg-sky-50 active:scale-[0.98]"
+                  className="hidden cursor-pointer rounded-xl border border-[#0066B3] bg-white px-4 py-2.5 text-xs font-semibold text-[#0066B3] transition-colors hover:bg-sky-50 active:scale-[0.98] sm:inline-flex"
                 >
                   Salva preferenze
                 </button>
@@ -242,7 +252,7 @@ export function CookieConsentBanner() {
                 type="button"
                 disabled={saving}
                 onClick={() => handleSave('accept_all', { externalMedia: true, analytics: true })}
-                className="cursor-pointer rounded-xl bg-[#0066B3] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#005294] active:scale-[0.98]"
+                className="cursor-pointer rounded-xl bg-[#0066B3] px-3 py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#005294] active:scale-[0.98] sm:px-5"
               >
                 Accetta tutti
               </button>

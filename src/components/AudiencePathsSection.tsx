@@ -116,7 +116,7 @@ export function AudiencePathsSection({ onOpenWhatsAppModal }: AudiencePathsSecti
                       <span>Richiedi listino su WhatsApp</span>
                     </button>
                     <Link
-                      to="/#officine-b2b"
+                      to="/#form-fornitura-b2b"
                       className="group/btn inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-[#061428] whitespace-nowrap shrink-0 transition-all duration-200 hover:border-[#0066B3] hover:text-[#0066B3] active:scale-[0.98]"
                     >
                       <span>Attiva fornitura B2B</span>

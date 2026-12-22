@@ -255,132 +255,138 @@ function IllustratedTerritoryMap({
 
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#061428]">
-      {/* Subtle technical coordinate grid + illustrated Lombardy route SVG */}
-      <svg
-        viewBox="0 0 640 360"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
-        aria-hidden="true"
-      >
-        <defs>
-          <pattern id="sovac-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path
-              d="M 40 0 L 0 0 0 40"
-              fill="none"
-              stroke="rgba(148, 163, 184, 0.08)"
-              strokeWidth="1"
-            />
-          </pattern>
-          <radialGradient id="sovac-hq-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="rgba(56, 189, 248, 0.25)" />
-            <stop offset="100%" stopColor="rgba(6, 20, 40, 0)" />
-          </radialGradient>
-        </defs>
+      {/* Responsive map canvas: unobstructed full-width view on mobile, full-bleed on desktop */}
+      <div className="relative h-[240px] w-full shrink-0 sm:absolute sm:inset-0 sm:h-full">
+        <svg
+          viewBox="55 55 490 250"
+          preserveAspectRatio="xMidYMid meet"
+          className="h-full w-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="sovac-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path
+                d="M 40 0 L 0 0 0 40"
+                fill="none"
+                stroke="rgba(148, 163, 184, 0.09)"
+                strokeWidth="1"
+              />
+            </pattern>
+            <radialGradient id="sovac-hq-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="rgba(56, 189, 248, 0.28)" />
+              <stop offset="100%" stopColor="rgba(6, 20, 40, 0)" />
+            </radialGradient>
+          </defs>
 
-        <rect width="640" height="360" fill="url(#sovac-grid)" />
-        <circle cx={hq.svgPoint.x} cy={hq.svgPoint.y} r="130" fill="url(#sovac-hq-glow)" />
+          <rect x="0" y="0" width="640" height="360" fill="url(#sovac-grid)" />
+          <circle cx={hq.svgPoint.x} cy={hq.svgPoint.y} r="130" fill="url(#sovac-hq-glow)" />
 
-        {/* Subtle A4 highway corridor arc */}
-        <path
-          d="M 70 285 Q 250 205 540 96"
-          fill="none"
-          stroke="rgba(148, 163, 184, 0.16)"
-          strokeWidth="2"
-        />
-
-        {/* Animated dashed route line from Brembate HQ to selected zone */}
-        {activeZone !== 'brembate' && (
-          <motion.path
-            key={activeZone}
-            d={routePath}
+          {/* Subtle A4 highway corridor arc */}
+          <path
+            d="M 70 285 Q 250 205 540 96"
             fill="none"
-            stroke="#38BDF8"
-            strokeWidth="2.5"
-            strokeDasharray="6 6"
-            strokeLinecap="round"
-            initial={prefersReducedMotion ? { pathLength: 1, opacity: 0.9 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.95 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: PRECISION_EASE }}
+            stroke="rgba(148, 163, 184, 0.18)"
+            strokeWidth="2"
           />
-        )}
 
-        {/* Secondary zone pins */}
-        {SERVICE_ZONES.filter((z) => z.id !== 'brembate').map((z) => {
-          const selected = z.id === activeZone;
-          return (
-            <g
-              key={z.id}
-              className="cursor-pointer"
-              onClick={() => onSelectZone(z.id)}
-            >
-              <circle
-                cx={z.svgPoint.x}
-                cy={z.svgPoint.y}
-                r={selected ? 16 : 11}
-                fill={selected ? 'rgba(56, 189, 248, 0.22)' : 'rgba(14, 165, 233, 0.12)'}
-              />
-              <circle
-                cx={z.svgPoint.x}
-                cy={z.svgPoint.y}
-                r={selected ? 6.5 : 5}
-                fill={selected ? '#38BDF8' : '#0066B3'}
-                stroke="#ffffff"
-                strokeWidth="1.75"
-              />
-              <text
-                x={z.svgPoint.x}
-                y={z.svgPoint.y - 14}
-                textAnchor="middle"
-                fill={selected ? '#ffffff' : '#cbd5e1'}
-                fontSize="11.5"
-                fontWeight={selected ? '700' : '600'}
-                fontFamily="DM Sans, sans-serif"
-              >
-                {z.id === 'bergamo' ? 'Bergamo' : z.id === 'monza' ? 'Monza' : 'Milano'}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* Brembate HQ Pin with discrete blue pulse */}
-        <g className="cursor-pointer" onClick={() => onSelectZone('brembate')}>
-          {!prefersReducedMotion && (
-            <motion.circle
-              cx={hq.svgPoint.x}
-              cy={hq.svgPoint.y}
-              r={10}
+          {/* Animated dashed route line from Brembate HQ to selected zone */}
+          {activeZone !== 'brembate' && (
+            <motion.path
+              key={activeZone}
+              d={routePath}
               fill="none"
               stroke="#38BDF8"
-              strokeWidth="2"
-              initial={{ r: 10, opacity: 0.7 }}
-              animate={{ r: 28, opacity: 0 }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+              strokeLinecap="round"
+              initial={
+                prefersReducedMotion
+                  ? { pathLength: 1, opacity: 0.9 }
+                  : { pathLength: 0, opacity: 0 }
+              }
+              animate={{ pathLength: 1, opacity: 0.95 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: PRECISION_EASE }}
             />
           )}
-          <circle
-            cx={hq.svgPoint.x}
-            cy={hq.svgPoint.y}
-            r="9"
-            fill="#0066B3"
-            stroke="#ffffff"
-            strokeWidth="2.5"
-          />
-          <text
-            x={hq.svgPoint.x}
-            y={hq.svgPoint.y - 17}
-            textAnchor="middle"
-            fill="#ffffff"
-            fontSize="12.5"
-            fontWeight="700"
-            fontFamily="Outfit, sans-serif"
-          >
-            Sovac · Brembate (BG)
-          </text>
-        </g>
-      </svg>
 
-      {/* Top/Bottom interactive overlay card */}
-      <div className="relative z-10 mt-auto flex flex-wrap items-end justify-between gap-4 p-5 sm:p-6">
+          {/* Secondary zone pins */}
+          {SERVICE_ZONES.filter((z) => z.id !== 'brembate').map((z) => {
+            const selected = z.id === activeZone;
+            return (
+              <g
+                key={z.id}
+                className="cursor-pointer"
+                onClick={() => onSelectZone(z.id)}
+              >
+                <circle
+                  cx={z.svgPoint.x}
+                  cy={z.svgPoint.y}
+                  r={selected ? 18 : 12}
+                  fill={selected ? 'rgba(56, 189, 248, 0.24)' : 'rgba(14, 165, 233, 0.12)'}
+                />
+                <circle
+                  cx={z.svgPoint.x}
+                  cy={z.svgPoint.y}
+                  r={selected ? 7 : 5.5}
+                  fill={selected ? '#38BDF8' : '#0066B3'}
+                  stroke="#ffffff"
+                  strokeWidth="1.75"
+                />
+                <text
+                  x={z.svgPoint.x}
+                  y={z.svgPoint.y - 14}
+                  textAnchor="middle"
+                  fill={selected ? '#ffffff' : '#cbd5e1'}
+                  fontSize="12.5"
+                  fontWeight={selected ? '700' : '600'}
+                  fontFamily="DM Sans, sans-serif"
+                >
+                  {z.id === 'bergamo' ? 'Bergamo' : z.id === 'monza' ? 'Monza' : 'Milano'}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Brembate HQ Pin with discrete blue pulse */}
+          <g className="cursor-pointer" onClick={() => onSelectZone('brembate')}>
+            {!prefersReducedMotion && (
+              <motion.circle
+                cx={hq.svgPoint.x}
+                cy={hq.svgPoint.y}
+                r={10}
+                fill="none"
+                stroke="#38BDF8"
+                strokeWidth="2"
+                initial={{ r: 10, opacity: 0.7 }}
+                animate={{ r: 28, opacity: 0 }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+              />
+            )}
+            <circle
+              cx={hq.svgPoint.x}
+              cy={hq.svgPoint.y}
+              r="9"
+              fill="#0066B3"
+              stroke="#ffffff"
+              strokeWidth="2.5"
+            />
+            <text
+              x={hq.svgPoint.x}
+              y={hq.svgPoint.y - 17}
+              textAnchor="middle"
+              fill="#ffffff"
+              fontSize="13.5"
+              fontWeight="700"
+              fontFamily="Outfit, sans-serif"
+            >
+              Sovac · Brembate (BG)
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* Info overlay: sits cleanly below map on mobile so pins aren't covered, floats bottom-left on desktop */}
+      <div className="relative z-10 flex flex-col items-stretch justify-between gap-3 border-t border-white/10 bg-[#071830] p-4 sm:mt-auto sm:flex-row sm:items-end sm:border-t-0 sm:bg-transparent sm:p-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
@@ -388,7 +394,7 @@ function IllustratedTerritoryMap({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: PRECISION_EASE }}
-            className="max-w-sm rounded-xl border border-white/15 bg-[#061428]/88 px-4 py-3 backdrop-blur-md"
+            className="rounded-xl border border-white/15 bg-[#061428]/90 px-4 py-3 backdrop-blur-md sm:max-w-sm"
           >
             <p className="text-[11px] font-semibold text-sky-300 uppercase tracking-wider">
               {current.label}
@@ -404,7 +410,7 @@ function IllustratedTerritoryMap({
           href={SOVAC_CONTACT.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-xl bg-[#0066B3] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition-all duration-200 hover:bg-[#005294] active:scale-[0.98]"
+          className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#0066B3] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition-all duration-200 hover:bg-[#005294] active:scale-[0.98]"
         >
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Apri su Google Maps</span>
@@ -557,7 +563,13 @@ export function LocationAndContactSection() {
               </AnimatePresence>
             </div>
 
-            <div className="relative h-[380px] w-full sm:h-[440px] lg:h-[480px]">
+            <div
+              className={`relative w-full ${
+                apiKey && mediaConsented
+                  ? 'h-[380px] sm:h-[440px] lg:h-[480px]'
+                  : 'min-h-[380px] sm:h-[440px] lg:h-[480px]'
+              }`}
+            >
               {apiKey && mediaConsented ? (
                 <APIProvider apiKey={apiKey} language="it" region="IT">
                   <GoogleMap

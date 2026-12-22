@@ -127,7 +127,10 @@ export function B2BWorkshopSection() {
           </ScrollReveal>
 
           <ScrollReveal direction="right" delay={0.08} className="lg:col-span-6">
-            <div className="flex h-full flex-col justify-center rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-xl sm:p-8">
+            <div
+              id="form-fornitura-b2b"
+              className="scroll-mt-20 flex h-full flex-col justify-center rounded-2xl border border-white/15 bg-white p-6 text-slate-900 shadow-xl sm:p-8"
+            >
               {submitted ? (
                 <motion.div
                   initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97 }}
