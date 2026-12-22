@@ -12,6 +12,7 @@ export const SOVAC_CONTACT = {
   instagramUrl: 'https://www.instagram.com/sovac_s.r.l/',
   googleMapsUrl: 'https://maps.app.goo.gl/AiRrjMa7sAZDq5oG6',
   locationShort: 'Brembate (BG)',
+  operationalAddress: 'Via Vittorio Veneto, 21, 24041 Brembate (BG)',
   serviceArea: 'Brembate, Bergamo, Milano e Monza',
   hours: [
     { days: 'Lunedì – Venerdì', time: '08:30 – 12:00 / 14:00 – 18:30' },

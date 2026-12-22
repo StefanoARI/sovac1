@@ -23,6 +23,7 @@ export function ImprintPage() {
               ['Denominazione sociale', legal.companyName],
               ['Forma giuridica', legal.legalForm],
               ['Sede legale', legal.registeredAddress],
+              ['Sede operativa e magazzino', SOVAC_CONTACT.operationalAddress],
               ['Zona operativa e servizio', SOVAC_CONTACT.serviceArea],
               ['Codice Fiscale e Partita IVA', legal.piva],
               ['Iscrizione Registro Imprese', `Registro Imprese di Bergamo – n. ${legal.piva}`],

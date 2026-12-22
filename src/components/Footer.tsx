@@ -98,9 +98,12 @@ export function Footer() {
 
           <div className="space-y-2.5 text-sm md:col-span-3">
             <p className="font-display text-sm font-bold text-white">Contatti &amp; Orari</p>
-            <p className="flex items-center gap-2 text-xs text-slate-300">
-              <MapPin className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
-              {SOVAC_CONTACT.serviceArea}
+            <p className="flex items-start gap-2 text-xs text-slate-300">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+              <span>
+                <span className="font-semibold text-white">{SOVAC_CONTACT.operationalAddress}</span>
+                <span className="block text-slate-400">{SOVAC_CONTACT.serviceArea}</span>
+              </span>
             </p>
             <a
               href={SOVAC_CONTACT.telHref}
@@ -137,7 +140,7 @@ export function Footer() {
           <div className="space-y-1.5 text-xs leading-relaxed text-slate-400 md:col-span-3">
             <p className="font-display text-sm font-bold text-white">Dati Societari</p>
             <p className="font-semibold text-slate-200">{legal.companyName}</p>
-            <p>{legal.registeredAddress}</p>
+            <p>Sede legale: {legal.registeredAddress}</p>
             <p>P.IVA e C.F.: {legal.piva}</p>
             <p>REA: {legal.rea}</p>
             <p>Cap. Soc.: {legal.shareCapital}</p>

@@ -47,9 +47,9 @@ const SERVICE_ZONES: ZoneConfig[] = [
   {
     id: 'brembate',
     label: 'Sede Brembate (BG)',
-    query: 'Brembate, Bergamo, Italia',
-    role: 'Sede operativa · Nuovo capannone & parcheggio',
-    zoom: 13,
+    query: 'Via Vittorio Veneto, 21, 24041 Brembate BG, Italia',
+    role: 'Via Vittorio Veneto, 21 · Capannone & parcheggio',
+    zoom: 14,
     svgPoint: { x: 350, y: 170 },
   },
   {
@@ -93,8 +93,8 @@ interface ResolvedZone {
 }
 
 const INITIAL_VIEWPORT_CENTER: LatLngPoint = {
-  lat: 45.613532,
-  lng: 9.548415,
+  lat: 45.604664,
+  lng: 9.552671,
 };
 
 function InnerSovacMap({
@@ -603,9 +603,11 @@ export function LocationAndContactSection() {
               <div className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-white">Nuovo Capannone Brembate</p>
+                  <p className="text-xs font-semibold text-white">
+                    Via Vittorio Veneto, 21 · Brembate (BG)
+                  </p>
                   <p className="mt-0.5 text-[11px] text-slate-300">
-                    ~10 posti auto privati davanti all’ingresso
+                    24041 · ~10 posti auto privati davanti all’ingresso
                   </p>
                 </div>
               </div>
