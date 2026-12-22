@@ -101,7 +101,7 @@ export function BrandLogoWall({ onSelectBrandForWhatsApp }: BrandLogoWallProps) 
 
         <motion.div
           layout={!prefersReducedMotion}
-          className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {visibleBrands.map((brand) => (
@@ -118,7 +118,7 @@ export function BrandLogoWall({ onSelectBrandForWhatsApp }: BrandLogoWallProps) 
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -3 }}
                 onClick={() => onSelectBrandForWhatsApp(`Ricambio marca ${brand.name}`)}
-                className="group flex h-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors duration-200 hover:border-[#0066B3] hover:shadow-md active:scale-[0.99]"
+                className="group flex h-full min-w-0 w-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 text-left transition-colors duration-200 hover:border-[#0066B3] hover:shadow-md active:scale-[0.99]"
               >
                 <BrandEmblem brand={brand} />
                 <p className="mt-3 text-xs leading-relaxed text-slate-600">{brand.specialty}</p>

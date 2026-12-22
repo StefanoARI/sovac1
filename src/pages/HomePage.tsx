@@ -322,7 +322,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
       <BrandLogoMarquee onSelectBrandForWhatsApp={onOpenWhatsAppModal} />
 
       {/* 4. LE 6 AREE PRINCIPALI DI FORNITURA */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="overflow-x-clip bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
@@ -335,7 +335,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
             </div>
           </ScrollReveal>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {PRODUCT_CATEGORIES.map((cat, idx) => (
               <motion.article
                 key={cat.id}
@@ -348,31 +348,33 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                     : { duration: 0.56, delay: idx * 0.06, ease: PRECISION_EASE }
                 }
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-all duration-250 hover:border-[#0066B3] hover:bg-white hover:shadow-[0_14px_32px_-14px_rgba(0,102,179,0.22)]"
+                className="group flex min-w-0 w-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 transition-all duration-250 hover:border-[#0066B3] hover:bg-white hover:shadow-[0_14px_32px_-14px_rgba(0,102,179,0.22)]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                     <motion.span
                       initial={prefersReducedMotion ? undefined : { color: '#94A3B8' }}
                       whileInView={prefersReducedMotion ? undefined : { color: '#0066B3' }}
                       viewport={{ once: true, amount: 0.3 }}
                       transition={{ duration: 0.45, delay: idx * 0.06 + 0.15 }}
-                      className="font-mono-code font-bold text-[#0066B3]"
+                      className="font-mono-code font-bold text-[#0066B3] shrink-0"
                     >
                       0{idx + 1}.
                     </motion.span>
                     {cat.seasonTag ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-0.5 text-[11px] font-medium text-[#0066B3] border border-sky-200/70">
+                      <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full border border-sky-200/70 bg-sky-50 px-2.5 py-0.5 text-[11px] font-medium text-[#0066B3]">
                         <span
-                          className={`h-1.5 w-1.5 rounded-full bg-[#38BDF8] ${
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8] ${
                             prefersReducedMotion ? '' : 'animate-pulse'
                           }`}
                           aria-hidden="true"
                         />
-                        {cat.seasonTag} · {cat.availability}
+                        <span className="break-words">
+                          {cat.seasonTag} · {cat.availability}
+                        </span>
                       </span>
                     ) : (
-                      <span>{cat.availability}</span>
+                      <span className="break-words">{cat.availability}</span>
                     )}
                   </div>
                   <h3 className="mt-2.5 font-display text-xl font-bold text-[#061428] transition-colors group-hover:text-[#0066B3]">
@@ -382,8 +384,10 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{cat.description}</p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200/80 pt-4">
-                  <span className="truncate text-xs font-medium text-slate-500">{cat.brands}</span>
+                <div className="mt-5 flex min-w-0 flex-wrap items-center justify-between gap-2.5 border-t border-slate-200/80 pt-4">
+                  <span className="min-w-0 flex-1 truncate text-xs font-medium text-slate-500">
+                    {cat.brands}
+                  </span>
                   <button
                     type="button"
                     onClick={() => onOpenWhatsAppModal(cat.title)}
