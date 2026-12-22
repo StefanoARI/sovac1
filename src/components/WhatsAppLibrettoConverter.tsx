@@ -1,4 +1,5 @@
 import { DragEvent, MouseEvent, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Camera, CheckCircle2, Copy, MessageCircle, X } from 'lucide-react';
 import { SOVAC_CONTACT } from '../data/sovacData';
@@ -315,8 +316,15 @@ export function WhatsAppLibrettoModal({
                   className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
                 />
                 <span>
-                  Acconsento al trattamento dei dati inseriti per ricevere assistenza su WhatsApp da
-                  Sovac S.r.l. *
+                  Acconsento al trattamento dei dati inseriti secondo la{' '}
+                  <Link
+                    to="/privacy-policy"
+                    onClick={onClose}
+                    className="font-semibold text-[#0066B3] underline"
+                  >
+                    Privacy Policy
+                  </Link>{' '}
+                  per ricevere assistenza su WhatsApp da SOVAC + S.R.L. *
                 </span>
               </label>
 

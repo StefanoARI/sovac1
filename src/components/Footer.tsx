@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Clock, ExternalLink, Instagram, Mail, MapPin, MessageCircle, Phone, Star } from 'lucide-react';
 import { SOVAC_CONTACT, SOVAC_IMAGES } from '../data/sovacData';
+import { openCookiePreferences } from '../utils/consentManager';
 
 export function Footer() {
+  const legal = SOVAC_CONTACT.legalNotes;
+
   return (
     <footer className="border-t border-slate-800 bg-[#061428] pt-14 pb-20 text-slate-300 sm:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -12,12 +15,12 @@ export function Footer() {
               <div className="rounded-lg bg-white px-2.5 py-1.5">
                 <img
                   src={SOVAC_IMAGES.logo}
-                  alt="Logo Sovac S.r.l."
+                  alt="Logo SOVAC + S.R.L."
                   className="h-7 w-auto object-contain"
                 />
               </div>
               <span className="font-display text-lg font-bold text-white">
-                {SOVAC_CONTACT.legalName}
+                {legal.companyName}
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
@@ -127,21 +130,44 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="space-y-2 text-xs leading-relaxed text-slate-400 md:col-span-3">
+          <div className="space-y-1.5 text-xs leading-relaxed text-slate-400 md:col-span-3">
             <p className="font-display text-sm font-bold text-white">Dati Societari</p>
-            <p>{SOVAC_CONTACT.legalName}</p>
-            <p>{SOVAC_CONTACT.legalNotes.piva}</p>
-            <p>{SOVAC_CONTACT.legalNotes.rea}</p>
-            <p>PEC: {SOVAC_CONTACT.legalNotes.pec}</p>
-            <p className="pt-2 text-slate-500">Dominio ufficiale: {SOVAC_CONTACT.domain}</p>
+            <p className="font-semibold text-slate-200">{legal.companyName}</p>
+            <p>{legal.registeredAddress}</p>
+            <p>P.IVA e C.F.: {legal.piva}</p>
+            <p>REA: {legal.rea}</p>
+            <p>Cap. Soc.: {legal.shareCapital}</p>
+            <p>PEC: {legal.pec}</p>
+            <p>Amm. Unico: {legal.soleDirector}</p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400">
           <p>
-            © {new Date().getFullYear()} {SOVAC_CONTACT.legalName} — Tutti i diritti riservati.
+            © {new Date().getFullYear()} {legal.companyName} — P.IVA {legal.piva} — Tutti i diritti
+            riservati.
           </p>
-          <p>Dal 1978 · Brembate (BG)</p>
+          <nav aria-label="Collegamenti legali" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/privacy-policy" className="hover:text-white hover:underline">
+              Privacy Policy
+            </Link>
+            <Link to="/cookie-policy" className="hover:text-white hover:underline">
+              Cookie Policy
+            </Link>
+            <Link to="/imprint" className="hover:text-white hover:underline">
+              Imprint
+            </Link>
+            <Link to="/disconoscimento" className="hover:text-white hover:underline">
+              Disconoscimento
+            </Link>
+            <button
+              type="button"
+              onClick={openCookiePreferences}
+              className="cursor-pointer font-semibold text-sky-300 hover:text-white hover:underline"
+            >
+              Gestisci Cookie
+            </button>
+          </nav>
         </div>
       </div>
     </footer>

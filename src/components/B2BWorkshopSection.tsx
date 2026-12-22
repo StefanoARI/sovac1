@@ -1,4 +1,5 @@
 import { FormEvent, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { CheckCircle2, MessageCircle, Phone, Send, Truck } from 'lucide-react';
 import { SOVAC_CONTACT, SOVAC_IMAGES } from '../data/sovacData';
@@ -324,8 +325,11 @@ export function B2BWorkshopSection() {
                       className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
                     />
                     <span>
-                      Acconsento al trattamento dei dati personali per ricevere riscontro alla
-                      richiesta di fornitura B2B da parte di Sovac S.r.l. *
+                      Acconsento al trattamento dei dati personali secondo la{' '}
+                      <Link to="/privacy-policy" className="font-semibold text-[#0066B3] underline">
+                        Privacy Policy
+                      </Link>{' '}
+                      per ricevere riscontro alla richiesta di fornitura B2B da SOVAC + S.R.L. *
                     </span>
                   </label>
 

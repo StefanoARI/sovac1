@@ -3,6 +3,7 @@ import { APIProvider, useMapsLibrary } from '@vis.gl/react-google-maps';
 import { motion, useReducedMotion } from 'motion/react';
 import { ExternalLink, MapPin, ShieldCheck, Star } from 'lucide-react';
 import { SOVAC_CONTACT } from '../data/sovacData';
+import { hasExternalMediaConsent, subscribeConsentChange } from '../utils/consentManager';
 import { PRECISION_EASE, ScrollReveal } from './ScrollMotion';
 
 interface GoogleReviewItem {
@@ -119,6 +120,13 @@ function StarRow({ count }: { count: number }) {
 export function VerifiedReviewsSection() {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
   const [placeData, setPlaceData] = useState<PlaceReviewsData | null>(null);
+  const [mediaConsented, setMediaConsented] = useState<boolean>(() => hasExternalMediaConsent());
+
+  useEffect(() => {
+    return subscribeConsentChange((rec) => {
+      setMediaConsented(Boolean(rec?.preferences.externalMedia));
+    });
+  }, []);
 
   const mapsLink = placeData?.googleMapsURI || SOVAC_CONTACT.googleMapsUrl;
 
@@ -128,7 +136,7 @@ export function VerifiedReviewsSection() {
       aria-labelledby="recensioni-heading"
       className="border-t border-slate-200 bg-white py-16 sm:py-20"
     >
-      {apiKey && (
+      {apiKey && mediaConsented && (
         <APIProvider apiKey={apiKey} language="it" region="IT">
           <PlacesReviewsLoader onLoaded={setPlaceData} />
         </APIProvider>

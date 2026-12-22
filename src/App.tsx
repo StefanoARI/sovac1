@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { FloatingContactButton } from './components/FloatingContactButton';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { PRECISION_EASE, ScrollProgressBar } from './components/ScrollMotion';
 import { SmoothScrollManager } from './components/SmoothScrollManager';
 import { WhatsAppLibrettoModal } from './components/WhatsAppLibrettoConverter';
+import { CookiePolicyPage } from './pages/CookiePolicyPage';
+import { DisconoscimentoPage } from './pages/DisconoscimentoPage';
 import { HomePage } from './pages/HomePage';
+import { ImprintPage } from './pages/ImprintPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 function AppShell() {
   const location = useLocation();
@@ -72,6 +77,10 @@ function AppShell() {
           >
             <Routes location={location}>
               <Route path="/" element={<HomePage onOpenWhatsAppModal={openWhatsAppForPart} />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/cookie-policy" element={<CookiePolicyPage />} />
+              <Route path="/imprint" element={<ImprintPage />} />
+              <Route path="/disconoscimento" element={<DisconoscimentoPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </motion.div>
@@ -81,6 +90,8 @@ function AppShell() {
       <Footer />
 
       <FloatingContactButton onOpenWhatsAppModal={() => openWhatsAppForPart('')} />
+
+      <CookieConsentBanner />
 
       <WhatsAppLibrettoModal
         isOpen={waModalOpen}

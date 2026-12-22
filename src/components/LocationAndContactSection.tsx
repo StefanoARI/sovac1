@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   APIProvider,
   AdvancedMarker,
@@ -22,6 +23,11 @@ import {
   Send,
 } from 'lucide-react';
 import { SOVAC_CONTACT } from '../data/sovacData';
+import {
+  hasExternalMediaConsent,
+  openCookiePreferences,
+  subscribeConsentChange,
+} from '../utils/consentManager';
 import { getSovacOpeningStatus } from '../utils/openingHours';
 import { PRECISION_EASE, ScrollReveal } from './ScrollMotion';
 
@@ -422,6 +428,13 @@ export function LocationAndContactSection() {
   const [consent, setConsent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [mediaConsented, setMediaConsented] = useState<boolean>(() => hasExternalMediaConsent());
+
+  useEffect(() => {
+    return subscribeConsentChange((rec) => {
+      setMediaConsented(Boolean(rec?.preferences.externalMedia));
+    });
+  }, []);
 
   const prefersReducedMotion = useReducedMotion();
   const openingStatus = getSovacOpeningStatus();
@@ -545,7 +558,7 @@ export function LocationAndContactSection() {
             </div>
 
             <div className="relative h-[380px] w-full sm:h-[440px] lg:h-[480px]">
-              {apiKey ? (
+              {apiKey && mediaConsented ? (
                 <APIProvider apiKey={apiKey} language="it" region="IT">
                   <GoogleMap
                     defaultCenter={INITIAL_VIEWPORT_CENTER}
@@ -559,7 +572,18 @@ export function LocationAndContactSection() {
                   </GoogleMap>
                 </APIProvider>
               ) : (
-                <IllustratedTerritoryMap activeZone={activeZone} onSelectZone={setActiveZone} />
+                <div className="relative h-full w-full">
+                  <IllustratedTerritoryMap activeZone={activeZone} onSelectZone={setActiveZone} />
+                  {apiKey && !mediaConsented && (
+                    <button
+                      type="button"
+                      onClick={openCookiePreferences}
+                      className="absolute top-3 right-3 z-20 cursor-pointer rounded-lg border border-white/25 bg-[#061428]/90 px-3 py-1.5 text-[11px] font-semibold text-sky-300 backdrop-blur-sm transition-colors hover:bg-[#0066B3] hover:text-white"
+                    >
+                      Abilita mappa Google (Cookie)
+                    </button>
+                  )}
+                </div>
               )}
             </div>
 
@@ -814,8 +838,11 @@ export function LocationAndContactSection() {
                       className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 text-[#0066B3] focus:ring-[#0066B3]"
                     />
                     <span>
-                      Acconsento al trattamento dei dati personali per ricevere risposta alla mia
-                      richiesta da parte di Sovac S.r.l. *
+                      Acconsento al trattamento dei dati personali secondo la{' '}
+                      <Link to="/privacy-policy" className="font-semibold text-[#0066B3] underline">
+                        Privacy Policy
+                      </Link>{' '}
+                      per ricevere risposta da parte di SOVAC + S.R.L. *
                     </span>
                   </label>
                 </div>

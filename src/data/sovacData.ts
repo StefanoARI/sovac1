@@ -1,6 +1,6 @@
 export const SOVAC_CONTACT = {
   brandName: 'Sovac',
-  legalName: 'Sovac S.r.l.',
+  legalName: 'SOVAC + S.R.L.',
   domain: 'sovacricambioauto.it',
   siteUrl: 'https://www.sovacricambioauto.it',
   email: 'info@sovacricambioauto.it',
@@ -19,9 +19,21 @@ export const SOVAC_CONTACT = {
     { days: 'Domenica', time: 'Chiuso' },
   ],
   legalNotes: {
-    piva: 'P.IVA / C.F. da visura camerale Sovac S.r.l.',
-    rea: 'REA Bergamo (BG)',
-    pec: 'pec@sovacricambioauto.it',
+    companyName: 'SOVAC + S.R.L.',
+    legalForm: 'Società a responsabilità limitata',
+    registeredAddress: 'Via Crespi 2 B/C, 24042 Capriate San Gervasio (BG), Italia',
+    piva: '03523600165',
+    codiceFiscale: '03523600165',
+    rea: 'BG - 386067 (CCIAA di Bergamo)',
+    pec: 'sovacpiu@legalmail.it',
+    shareCapital: '€ 10.000,00 (deliberato, sottoscritto e versato)',
+    soleDirector: 'Marini Gabriele Ambrogio',
+    incorporationDate: '13/10/2008',
+    registrationDate: '28/10/2008',
+    activityStartDate: '14/11/2008',
+    atecoPrimary: '46.72.00 – Commercio all’ingrosso di parti e accessori di autoveicoli',
+    atecoSecondary: '47.82.00 (dettaglio autoveicoli) · 47.83.20 (dettaglio motocicli)',
+    visuraDocRef: 'Documento CCIAA Bergamo n. T 635803387 del 22/01/2026',
   },
 };
 
