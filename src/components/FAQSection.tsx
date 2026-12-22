@@ -15,7 +15,7 @@ export function FAQSection({ onOpenWhatsAppModal }: FAQSectionProps) {
   const openingStatus = getSovacOpeningStatus();
 
   return (
-    <section id="faq" className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
+    <section id="faq" className="overflow-x-clip border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <ScrollReveal direction="left" className="space-y-6 lg:col-span-5">
