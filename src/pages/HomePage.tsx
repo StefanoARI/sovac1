@@ -351,7 +351,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 className="group flex min-w-0 w-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 transition-all duration-250 hover:border-[#0066B3] hover:bg-white hover:shadow-[0_14px_32px_-14px_rgba(0,102,179,0.22)]"
               >
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
                     <motion.span
                       initial={prefersReducedMotion ? undefined : { color: '#94A3B8' }}
                       whileInView={prefersReducedMotion ? undefined : { color: '#0066B3' }}
@@ -362,22 +362,27 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                       0{idx + 1}.
                     </motion.span>
                     {cat.seasonTag ? (
-                      <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full border border-sky-200/70 bg-sky-50 px-2.5 py-0.5 text-[11px] font-medium text-[#0066B3]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200/70 bg-sky-50 px-2.5 py-0.5 text-[11px] font-medium text-[#0066B3] whitespace-nowrap shrink-0">
                         <span
                           className={`h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8] ${
                             prefersReducedMotion ? '' : 'animate-pulse'
                           }`}
                           aria-hidden="true"
                         />
-                        <span className="break-words">
-                          {cat.seasonTag} · {cat.availability}
-                        </span>
+                        <span>{cat.seasonTag}</span>
                       </span>
                     ) : (
-                      <span className="break-words">{cat.availability}</span>
+                      <span className="text-right text-[11px] leading-snug text-slate-500">
+                        {cat.availability}
+                      </span>
                     )}
                   </div>
-                  <h3 className="mt-2.5 font-display text-xl font-bold text-[#061428] transition-colors group-hover:text-[#0066B3]">
+                  {cat.seasonTag && (
+                    <p className="mt-2 text-[11px] font-medium text-slate-500">
+                      {cat.availability}
+                    </p>
+                  )}
+                  <h3 className="mt-2 font-display text-xl font-bold text-[#061428] transition-colors group-hover:text-[#0066B3]">
                     {cat.title}
                   </h3>
                   <p className="mt-0.5 text-xs font-medium text-slate-500">{cat.subtitle}</p>
