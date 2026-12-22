@@ -16,6 +16,10 @@ export function Footer() {
                 <img
                   src={SOVAC_IMAGES.logo}
                   alt="Logo SOVAC + S.R.L."
+                  width={103}
+                  height={28}
+                  loading="lazy"
+                  decoding="async"
                   className="h-7 w-auto object-contain"
                 />
               </div>

@@ -89,7 +89,11 @@ function StarRow({ count }: { count: number }) {
   const rounded = Math.max(1, Math.min(5, Math.round(count)));
 
   return (
-    <div className="flex items-center gap-0.5" aria-label={`Valutazione ${count} su 5 stelle`}>
+    <div
+      role="img"
+      className="flex items-center gap-0.5"
+      aria-label={`Valutazione ${count} su 5 stelle`}
+    >
       {Array.from({ length: 5 }).map((_, idx) => {
         const filled = idx < rounded;
         return (

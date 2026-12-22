@@ -38,22 +38,21 @@ export const SOVAC_CONTACT = {
 };
 
 export const SOVAC_IMAGES = {
-  logo: '/assets/aistudio/Logo_Sovac__f03a5910.png',
+  logo: '/assets/aistudio/logo_sovac_sm.webp',
   heroWorkshopVideo: '/assets/hero_workshop.mp4',
-  heroWorkshopPoster: '/assets/hero_workshop_poster.jpg',
-  heroWarehouse: '/src/assets/images/hero_sovac_warehouse_1796985422091.jpg',
-  counterHandover: '/src/assets/images/counter_handover_1796984975125.jpg',
-  counterBack: '/src/assets/images/counter_consultation_back_1796985422398.jpg',
-  pickingBack: '/src/assets/images/warehouse_picking_back_1796985425839.jpg',
-  deliveryVan: '/src/assets/images/delivery_van_exterior_1796985424978.jpg',
-  brakesTiming: '/src/assets/images/products_brakes_timing_1796985425893.jpg',
-  batteryOilLed: '/src/assets/images/products_battery_oil_led_1796985427358.jpg',
-  accessoriesDisplay: '/src/assets/images/sovac_accessories_rack_1796987275211.jpg',
-  clutchSuspension: '/src/assets/images/sovac_clutch_suspension_1796986110876.jpg',
-  ducatoCommercial: '/src/assets/images/sovac_ducato_commercial_1796986113011.jpg',
-  parkingEntrance: '/src/assets/images/sovac_parking_brembate_1796987274879.jpg',
-  additivesClimate: '/src/assets/images/sovac_additives_climate_1796986111988.jpg',
-  wiperBulbsCounter: '/src/assets/images/sovac_wiper_bulbs_counter_1796986114638.jpg',
+  heroWorkshopPoster: '/assets/hero_workshop_poster.webp',
+  heroWarehouse: '/src/assets/images/hero_sovac_warehouse_1796985422091.webp',
+  heroWarehouse560: '/src/assets/images/hero_sovac_warehouse_560.webp',
+  counterHandover: '/src/assets/images/counter_handover_1796984975125.webp',
+  counterBack: '/src/assets/images/counter_consultation_back_1796985422398.webp',
+  pickingBack: '/src/assets/images/warehouse_picking_back_1796985425839.webp',
+  deliveryVan: '/src/assets/images/delivery_van_exterior_1796985424978.webp',
+  accessoriesDisplay: '/src/assets/images/sovac_accessories_rack_1796987275211.webp',
+  clutchSuspension: '/src/assets/images/sovac_clutch_suspension_1796986110876.webp',
+  ducatoCommercial: '/src/assets/images/sovac_ducato_commercial_1796986113011.webp',
+  parkingEntrance: '/src/assets/images/sovac_parking_brembate_1796987274879.webp',
+  additivesClimate: '/src/assets/images/sovac_additives_climate_1796986111988.webp',
+  wiperBulbsCounter: '/src/assets/images/sovac_wiper_bulbs_counter_1796986114638.webp',
 };
 
 export interface GalleryPhotoItem {

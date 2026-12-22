@@ -61,7 +61,7 @@ export function CookieConsentBanner() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.aside
+        <motion.div
           role="dialog"
           aria-modal="false"
           aria-labelledby="cookie-banner-title"
@@ -258,7 +258,7 @@ export function CookieConsentBanner() {
               </button>
             </div>
           </div>
-        </motion.aside>
+        </motion.div>
       )}
     </AnimatePresence>
   );

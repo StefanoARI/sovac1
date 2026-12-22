@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Camera, Phone } from 'lucide-react';
@@ -31,12 +30,8 @@ interface HomePageProps {
 
 export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
   const prefersReducedMotion = useReducedMotion();
-  const warehouseRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: warehouseScroll } = useScroll({
-    target: warehouseRef,
-    offset: ['start end', 'end start'],
-  });
-  const warehouseParallaxY = useTransform(warehouseScroll, [0, 1], [-10, 14]);
+  const { scrollY } = useScroll();
+  const warehouseParallaxY = useTransform(scrollY, [0, 600], [0, 18]);
 
   return (
     <>
@@ -192,7 +187,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
             </div>
 
             {/* Hero Right Warehouse Card — Clip-path reveal + slow zoom + light parallax */}
-            <div ref={warehouseRef} className="lg:col-span-5">
+            <div className="lg:col-span-5">
               <motion.div
                 initial={
                   prefersReducedMotion
@@ -213,6 +208,12 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 >
                   <motion.img
                     src={SOVAC_IMAGES.heroWarehouse}
+                    srcSet={`${SOVAC_IMAGES.heroWarehouse560} 560w, ${SOVAC_IMAGES.heroWarehouse} 860w`}
+                    sizes="(max-width: 1024px) 92vw, 42vw"
+                    width={860}
+                    height={589}
+                    fetchPriority="high"
+                    decoding="async"
                     alt="Nuovo capannone Sovac Ricambi Auto a Brembate organizzato su due piani con scorte pronte"
                     initial={prefersReducedMotion ? undefined : { scale: 1.06 }}
                     animate={{ scale: 1 }}

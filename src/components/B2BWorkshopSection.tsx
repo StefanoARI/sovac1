@@ -1,6 +1,6 @@
-import { FormEvent, useRef, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, MessageCircle, Phone, Send, Truck } from 'lucide-react';
 import { SOVAC_CONTACT, SOVAC_IMAGES } from '../data/sovacData';
 import { AnimatedCounter, PRECISION_EASE, ScrollReveal } from './ScrollMotion';
@@ -19,12 +19,6 @@ export function B2BWorkshopSection() {
   const [submitted, setSubmitted] = useState(false);
 
   const prefersReducedMotion = useReducedMotion();
-  const vanRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: vanProgress } = useScroll({
-    target: vanRef,
-    offset: ['start end', 'end start'],
-  });
-  const vanPanY = useTransform(vanProgress, [0, 1], [-10, 12]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -98,17 +92,20 @@ export function B2BWorkshopSection() {
               </div>
             </div>
 
-            <div
-              ref={vanRef}
-              className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#0a1d37]"
-            >
+            <div className="group mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#0a1d37]">
               <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <motion.img
+                <img
                   src={SOVAC_IMAGES.deliveryVan}
                   alt="Furgone aziendale Sovac parcheggiato fuori dalla sede di Brembate per le consegne a officine e flotte"
+                  width={960}
+                  height={540}
                   loading="lazy"
-                  style={prefersReducedMotion ? undefined : { y: vanPanY, scale: 1.06 }}
-                  className="h-full w-full object-cover will-change-transform"
+                  decoding="async"
+                  className={`h-full w-full object-cover ${
+                    prefersReducedMotion
+                      ? ''
+                      : 'transition-transform duration-700 ease-out group-hover:scale-105'
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#061428]/90 via-[#061428]/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 p-5">

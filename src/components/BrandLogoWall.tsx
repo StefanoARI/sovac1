@@ -99,21 +99,17 @@ export function BrandLogoWall({ onSelectBrandForWhatsApp }: BrandLogoWallProps) 
           </div>
         </ScrollReveal>
 
-        <motion.div
-          layout={!prefersReducedMotion}
-          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-        >
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {visibleBrands.map((brand) => (
               <motion.button
                 key={brand.name}
-                layout={!prefersReducedMotion}
                 type="button"
                 initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.95 }}
                 transition={{
-                  duration: prefersReducedMotion ? 0 : 0.28,
+                  duration: prefersReducedMotion ? 0 : 0.24,
                   ease: PRECISION_EASE,
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -3 }}
@@ -128,7 +124,7 @@ export function BrandLogoWall({ onSelectBrandForWhatsApp }: BrandLogoWallProps) 
               </motion.button>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

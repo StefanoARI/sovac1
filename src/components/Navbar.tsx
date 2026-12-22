@@ -24,12 +24,23 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -93,6 +104,9 @@ export function Navbar({ onOpenWhatsAppModal }: NavbarProps) {
           <img
             src={SOVAC_IMAGES.logo}
             alt="Logo Sovac S.r.l."
+            width={147}
+            height={40}
+            decoding="async"
             className={`w-auto object-contain transition-all duration-300 ${
               scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-10'
             }`}
