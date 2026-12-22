@@ -70,7 +70,7 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 Brembate (BG) · Bergamo, Milano e Monza · Dal 1978
               </motion.p>
 
-              <h1 className="mt-4 font-display text-[clamp(2.35rem,4.2vw,3.85rem)] font-bold leading-[1.06] tracking-tight text-white text-balance drop-shadow-md">
+              <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.85rem)] font-bold leading-[1.12] tracking-tight text-white text-balance drop-shadow-md">
                 <span className="inline-block overflow-hidden align-bottom">
                   <motion.span
                     initial={prefersReducedMotion ? undefined : { y: '105%', opacity: 0 }}
@@ -82,9 +82,9 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                     }}
                     className="inline-block"
                   >
-                    Sovac{' '}
+                    Sovac
                   </motion.span>
-                </span>
+                </span>{' '}
                 <span className="relative inline-block overflow-hidden align-bottom">
                   <motion.span
                     initial={prefersReducedMotion ? undefined : { y: '105%', opacity: 0 }}
