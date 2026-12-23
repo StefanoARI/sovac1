@@ -96,9 +96,9 @@ export function B2BWorkshopSection() {
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <img
                   src={SOVAC_IMAGES.deliveryVan}
-                  alt="Furgone aziendale Sovac parcheggiato fuori dalla sede di Brembate per le consegne a officine e flotte"
+                  alt="Furgone aziendale brandizzato Sovac S.r.l. parcheggiato davanti alla sede di Brembate per le consegne a officine e flotte"
                   width={960}
-                  height={540}
+                  height={640}
                   loading="lazy"
                   decoding="async"
                   className={`h-full w-full object-cover ${

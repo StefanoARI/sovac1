@@ -42,18 +42,18 @@ export const SOVAC_IMAGES = {
   logo: '/assets/aistudio/logo_sovac_sm.webp',
   heroWorkshopVideo: '/assets/hero_workshop.mp4',
   heroWorkshopPoster: '/assets/hero_workshop_poster.webp',
-  heroWarehouse: '/src/assets/images/hero_sovac_warehouse_1796985422091.webp',
-  heroWarehouse560: '/src/assets/images/hero_sovac_warehouse_560.webp',
-  counterHandover: '/src/assets/images/counter_handover_1796984975125.webp',
-  counterBack: '/src/assets/images/counter_consultation_back_1796985422398.webp',
-  pickingBack: '/src/assets/images/warehouse_picking_back_1796985425839.webp',
-  deliveryVan: '/src/assets/images/delivery_van_exterior_1796985424978.webp',
-  accessoriesDisplay: '/src/assets/images/sovac_accessories_rack_1796987275211.webp',
-  clutchSuspension: '/src/assets/images/sovac_clutch_suspension_1796986110876.webp',
-  ducatoCommercial: '/src/assets/images/sovac_ducato_commercial_1796986113011.webp',
-  parkingEntrance: '/src/assets/images/sovac_parking_brembate_1796987274879.webp',
-  additivesClimate: '/src/assets/images/sovac_additives_climate_1796986111988.webp',
-  wiperBulbsCounter: '/src/assets/images/sovac_wiper_bulbs_counter_1796986114638.webp',
+  heroWarehouse: '/src/assets/images/sovac_hero_warehouse.webp',
+  heroWarehouse560: '/src/assets/images/sovac_hero_warehouse_560.webp',
+  counterHandover: '/src/assets/images/sovac_counter_handover.webp',
+  counterBack: '/src/assets/images/sovac_counter_team.webp',
+  pickingBack: '/src/assets/images/sovac_warehouse_picking.webp',
+  deliveryVan: '/src/assets/images/sovac_delivery_van.webp',
+  accessoriesDisplay: '/src/assets/images/sovac_accessories_mclaren.webp',
+  clutchSuspension: '/src/assets/images/sovac_clutch_luk_valeo.webp',
+  ducatoCommercial: '/src/assets/images/sovac_van_loading.webp',
+  parkingEntrance: '/src/assets/images/sovac_parking_entrance.webp',
+  additivesClimate: '/src/assets/images/sovac_additives_warmup.webp',
+  wiperBulbsCounter: '/src/assets/images/sovac_led_alkor.webp',
 };
 
 export interface GalleryPhotoItem {
@@ -67,7 +67,7 @@ export interface GalleryPhotoItem {
 export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
     src: SOVAC_IMAGES.parkingEntrance,
-    alt: 'Ingresso del nuovo capannone Sovac a Brembate con parcheggio privato fronte porta da circa 10 posti',
+    alt: 'Esterno della sede Sovac S.r.l. a Brembate in Via Vittorio Veneto 21 con insegna e parcheggio privato davanti all’ingresso',
     tag: 'Sede Brembate · Parcheggio',
     title: 'Parcheggio privato davanti alla porta',
     caption:
@@ -75,59 +75,59 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     src: SOVAC_IMAGES.counterBack,
-    alt: 'Operatore Sovac al banco accoglienza con due poltrone per la consulenza ai clienti',
+    alt: 'Lo staff Sovac al banco accoglienza SOVAC + pronto per la consulenza tecnica ai clienti',
     tag: 'Accoglienza · Banco',
     title: 'Consulenza al banco e zona attesa',
     caption:
-      'Ambiente ordinato con due poltrone per verificare insieme i codici sul libretto senza fretta.',
+      'Il nostro team ti accoglie al banco SOVAC + per verificare insieme i codici sul libretto senza fretta.',
   },
   {
     src: SOVAC_IMAGES.pickingBack,
-    alt: 'Magazziniere Sovac tra gli scaffali su due piani mentre preleva un kit distribuzione',
+    alt: 'Tecnico Sovac sulla scala tra gli scaffali su due piani mentre preleva un ricambio primo impianto',
     tag: 'Magazzino · 2 Piani',
     title: 'Scorte pronte su due livelli',
     caption:
-      'Migliaia di filtri, kit distribuzione e lubrificanti già pronti per il ritiro in giornata.',
+      'Migliaia di filtri, kit distribuzione e componenti primo impianto già pronti per il ritiro in giornata.',
   },
   {
     src: SOVAC_IMAGES.wiperBulbsCounter,
-    alt: 'Tecnico Sovac al banco mentre consegna spazzole tergicristallo e lampade LED omologate',
-    tag: 'Ritiro Veloce · Fari e Spazzole',
-    title: 'Spazzole, LED e piccoli ricambi',
+    alt: 'Lampade LED automotive Alkor Lighting Orion esposte in vetrina presso la sede Sovac',
+    tag: 'Illuminazione · LED',
+    title: 'Lampade LED Alkor e piccoli ricambi',
     caption:
-      'Quando piove o si brucia una lampada passi al banco e riparti subito col pezzo esatto.',
+      'Quando si brucia una lampada o servono spazzole tergicristallo passi al banco e riparti subito col pezzo esatto.',
   },
   {
     src: SOVAC_IMAGES.ducatoCommercial,
-    alt: 'Furgone commerciale bianco accanto agli scaffali di ricambi per Fiat Ducato, flotte e veicoli da lavoro',
-    tag: 'Commerciali · Consegne',
-    title: 'Furgoni, flotte e consegne in officina',
+    alt: 'Operatore Sovac mentre carica un collo di ricambi sul furgone aziendale per le consegne in officina',
+    tag: 'Logistica · Consegne',
+    title: 'Carico rapido e consegne in officina',
     caption:
-      'Ricambi per Fiat Ducato, flotte aziendali e mezzi a noleggio, più 3 giri di consegna al giorno.',
+      'Ricambi per veicoli commerciali, flotte aziendali e mezzi a noleggio, con 3 giri di consegna al giorno.',
   },
   {
     src: SOVAC_IMAGES.clutchSuspension,
-    alt: 'Kit frizione completo e braccio sospensione primo impianto disposti sul banco tecnico',
+    alt: 'Kit frizione completo LuK e componentistica trasmissione Valeo primo impianto al banco Sovac',
     tag: 'Meccanica · Primo Impianto',
-    title: 'Frizioni, volani e sospensioni',
+    title: 'Frizioni, volani e trasmissione',
     caption:
-      'Componenti strutturali e di trasmissione degli stessi produttori delle case automobilistiche.',
+      'Kit frizione e componenti meccanici degli stessi produttori delle case automobilistiche.',
   },
   {
     src: SOVAC_IMAGES.additivesClimate,
-    alt: 'Additivi professionali Warm Up per DPF e carburante insieme a bombole refrigerante clima',
+    alt: 'Additivi professionali Warm Up Maxi Charger, Detox Pro Line e DPF Regenerant sul banco Sovac',
     tag: 'Clima & Additivi · Gamma Completa',
-    title: 'Additivi Warm Up e ricambi clima',
+    title: 'Additivi Warm Up e manutenzione motore',
     caption:
-      'Linea completa Warm Up per DPF e iniettori e catalogo completo Refrigerant Italia per il clima.',
+      'Linea completa Warm Up per DPF, iniettori e pulizia motore insieme a lubrificanti e ricambi clima.',
   },
   {
     src: SOVAC_IMAGES.accessoriesDisplay,
-    alt: 'Espositore in sede con coprivolanti, pomelli cambio, profumi auto e teli copriauto protettivi',
-    tag: 'Accessori Auto · Abitacolo',
-    title: 'Coprivolanti, pomelli e teli auto',
+    alt: 'Espositore cura auto McLaren, vetrina lampade LED Alkor e accessori esposti davanti al banco Sovac',
+    tag: 'Accessori & Cura Auto',
+    title: 'Detailing, lampade e accessori auto',
     caption:
-      'Espositore dedicato ad accessori per interni, coprivolanti, profumazioni e teli protettivi.',
+      'Espositore dedicato a prodotti per la cura dell’auto, guanti, detergenti, profumazioni e accessori.',
   },
 ];
 

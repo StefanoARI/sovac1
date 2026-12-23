@@ -131,8 +131,11 @@ export function AudiencePathsSection({ onOpenWhatsAppModal }: AudiencePathsSecti
                 <div className="relative min-h-[220px] overflow-hidden bg-[#061428] md:col-span-5 md:min-h-full">
                   <img
                     src={SOVAC_IMAGES.counterHandover}
-                    alt="Consegna diretta al banco di un ricambio verificato su telaio per officina e flotta aziendale"
+                    alt="Consegna diretta al banco Sovac di filtri Mann-Filter, Bosch e WIX verificati su telaio per officina e flotta aziendale"
+                    width={960}
+                    height={640}
                     loading="lazy"
+                    decoding="async"
                     className={`h-full w-full object-cover object-center ${
                       prefersReducedMotion
                         ? ''

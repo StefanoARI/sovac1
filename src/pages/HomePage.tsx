@@ -208,13 +208,13 @@ export function HomePage({ onOpenWhatsAppModal }: HomePageProps) {
                 >
                   <motion.img
                     src={SOVAC_IMAGES.heroWarehouse}
-                    srcSet={`${SOVAC_IMAGES.heroWarehouse560} 560w, ${SOVAC_IMAGES.heroWarehouse} 860w`}
+                    srcSet={`${SOVAC_IMAGES.heroWarehouse560} 560w, ${SOVAC_IMAGES.heroWarehouse} 960w`}
                     sizes="(max-width: 1024px) 92vw, 42vw"
-                    width={860}
-                    height={589}
+                    width={960}
+                    height={640}
                     fetchPriority="high"
                     decoding="async"
-                    alt="Nuovo capannone Sovac Ricambi Auto a Brembate organizzato su due piani con scorte pronte"
+                    alt="Interno del magazzino Sovac Ricambi Auto a Brembate su due livelli con scaffali forniti e scala interna"
                     initial={prefersReducedMotion ? undefined : { scale: 1.06 }}
                     animate={{ scale: 1 }}
                     transition={{

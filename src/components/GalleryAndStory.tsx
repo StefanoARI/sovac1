@@ -109,7 +109,7 @@ export function GalleryAndStory() {
                     src={photo.src}
                     alt={photo.alt}
                     width={960}
-                    height={720}
+                    height={640}
                     loading="lazy"
                     decoding="async"
                     className={`h-full w-full object-cover object-center ${
