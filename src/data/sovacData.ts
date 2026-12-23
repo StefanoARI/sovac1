@@ -54,6 +54,14 @@ export const SOVAC_IMAGES = {
   parkingEntrance: '/src/assets/images/sovac_parking_entrance.webp',
   additivesClimate: '/src/assets/images/sovac_additives_warmup.webp',
   wiperBulbsCounter: '/src/assets/images/sovac_led_alkor.webp',
+  batteriesExideKyoto: '/src/assets/images/sovac_batteries_exide_kyoto.webp',
+  oilsCastrolWolf: '/src/assets/images/sovac_oils_castrol_wolf.webp',
+  brakesAte: '/src/assets/images/sovac_brakes_ate.webp',
+  timingContinental: '/src/assets/images/sovac_timing_continental.webp',
+  shocksAshika: '/src/assets/images/sovac_shocks_ashika.webp',
+  filtersMannWix: '/src/assets/images/sovac_filters_mann_wix.webp',
+  climateErrecom: '/src/assets/images/sovac_climate_errecom.webp',
+  counterTerminal: '/src/assets/images/sovac_counter_terminal.webp',
 };
 
 export interface GalleryPhotoItem {
@@ -128,6 +136,70 @@ export const GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: 'Detailing, lampade e accessori auto',
     caption:
       'Espositore dedicato a prodotti per la cura dell’auto, guanti, detergenti, profumazioni e accessori.',
+  },
+  {
+    src: SOVAC_IMAGES.batteriesExideKyoto,
+    alt: 'Batterie auto Exide EFB Start&Stop e Kyoto pronte a banco presso la sede Sovac di Brembate',
+    tag: 'Batterie · Avviamento',
+    title: 'Batterie Exide EFB e Kyoto',
+    caption:
+      'Batterie avviamento e Start&Stop AGM/EFB sempre pronte a magazzino con verifica immediata dell’amperaggio.',
+  },
+  {
+    src: SOVAC_IMAGES.oilsCastrolWolf,
+    alt: 'Oli motore sintetici Castrol Edge, Castrol Magnatec e Wolf OfficialTech ed Ecotech esposti sul banco Sovac',
+    tag: 'Tagliando · Lubrificanti',
+    title: 'Oli motore Castrol e Wolf Oil',
+    caption:
+      'Lubrificanti con specifiche costruttore e oli synth per motori benzina, diesel, turbo e ibridi.',
+  },
+  {
+    src: SOVAC_IMAGES.filtersMannWix,
+    alt: 'Corsia scaffali Sovac con filtri olio, aria e carburante Mann-Filter e WIX Filters catalogati per codice',
+    tag: 'Filtrazione · Stock Reale',
+    title: 'Corsie filtri Mann-Filter e WIX',
+    caption:
+      'Migliaia di filtri olio, aria, abitacolo e gasolio ordinati per codice e subito disponibili per il tagliando.',
+  },
+  {
+    src: SOVAC_IMAGES.timingContinental,
+    alt: 'Operatore Sovac con kit distribuzione a cinghia Continental prelevato dagli scaffali del magazzino',
+    tag: 'Motore · Distribuzione',
+    title: 'Kit distribuzione Continental',
+    caption:
+      'Kit distribuzione completi di cinghia, galoppini e tendicinghia primo impianto per manutenzione programmata.',
+  },
+  {
+    src: SOVAC_IMAGES.brakesAte,
+    alt: 'Disco freno ventilato e pastiglie freno ATE primo impianto sul banco Sovac',
+    tag: 'Freni · Sicurezza',
+    title: 'Dischi e pastiglie freno ATE',
+    caption:
+      'Impianti frenanti di primo equipaggiamento con dischi ventilati e pastiglie ad alta resa e durata.',
+  },
+  {
+    src: SOVAC_IMAGES.shocksAshika,
+    alt: 'Coppia di ammortizzatori anteriori e tamponi parapolvere pronti per la consegna al cliente',
+    tag: 'Assetto & Sospensioni',
+    title: 'Ammortizzatori e tamponi parapolvere',
+    caption:
+      'Ammortizzatori anteriori e posteriori, molle, supporti e kit parapolvere verificati per asse e telaio.',
+  },
+  {
+    src: SOVAC_IMAGES.climateErrecom,
+    alt: 'Lubrificanti compressore A/C Errecom PAG, olio pompa vuoto e turafalle Extreme Ultra sul banco',
+    tag: 'Clima A/C · Officina',
+    title: 'Manutenzione clima e oli A/C',
+    caption:
+      'Oli PAG per compressori clima, traccianti UV, turafalle professionali Errecom e soluzioni aria condizionata.',
+  },
+  {
+    src: SOVAC_IMAGES.counterTerminal,
+    alt: 'Due specialisti Sovac davanti al monitor al banco mentre controllano un codice ricambio su catalogo e telaio',
+    tag: 'Consulenza · Verifica Telaio',
+    title: 'Controllo codice sul libretto',
+    caption:
+      'Verifica incrociata a terminale con banche dati ufficiali e numero di telaio prima di consegnare ogni pezzo.',
   },
 ];
 
